@@ -71,3 +71,4 @@ Read [performance-release-checklist.md](references/performance-release-checklist
 | AGP, variants, lint, R8, signing | [gradle-android-dev](../gradle-android-dev/SKILL.md) |
 | JNI, CMake, native libraries | [android-ndk-dev](../android-ndk-dev/SKILL.md) |
 | Vulkan renderer on Android | [android-vulkan-dev](../android-vulkan-dev/SKILL.md) |
+| Cross-platform UI/UX design, design systems, and critiques | [ui-ux-designer](../ui-ux-designer/SKILL.md) |

@@ -25,6 +25,7 @@ bundled references on demand — do not load all reference files unless the task
 - **Vulkan device/memory/barriers/pipelines inside the engine** — use [vulkan-dev](../vulkan-dev/SKILL.md)
 - **Render graph, bindless, GPU-driven architecture** — use [gpu-rendering-guide](../gpu-rendering-guide/SKILL.md)
 - **UI/UX design, mockup critique, workflow redesign, accessibility review, or `.ui` authoring** — use [qt-ui-guide](../qt-ui-guide/SKILL.md)
+- **Cross-platform (non-Qt) UI/UX design, design systems, or critiques** — use [ui-ux-designer](../ui-ux-designer/SKILL.md)
 
 ## Operating model
 

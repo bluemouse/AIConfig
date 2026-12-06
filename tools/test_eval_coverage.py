@@ -84,6 +84,7 @@ BEHAVIOR_EVAL_EXCEPTIONS: dict[str, str] = {
     "slang-dev": "tier-2 eval-on-change",
     "test-driven-dev-guide": "tier-2 eval-on-change",
     "usd-hydra2-dev": "tier-2 eval-on-change",
+    "ui-ux-designer": "tier-2 eval-on-change",
     "vulkan-dev": "tier-2 eval-on-change",
 }
 

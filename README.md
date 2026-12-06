@@ -104,6 +104,7 @@ Bootstrap skills live under `skills/`. Installing one copies the package to `.ag
 | `mypaint-engine-dev` | `skills/mypaint-engine-dev/` | MyPaint/libmypaint brush engine, `.myb` presets, dab scheduling, tiled surfaces, parity testing |
 | `qt-dev` | `skills/qt-dev/` | Qt 6 Widgets/CMake desktop UI for Vulkan/Metal render tools |
 | `qt-ui-guide` | `skills/qt-ui-guide/` | Qt Widgets UI/UX design, review, accessibility, and `.ui` authoring |
+| `ui-ux-designer` | `skills/ui-ux-designer/` | Modern UI/UX design, critique, and design systems for web, mobile, and desktop apps |
 | `vulkan-dev` | `skills/vulkan-dev/` | Vulkan 1.3 development, validation, and performance triage |
 | `slang-dev` | `skills/slang-dev/` | Slang shader authoring and C++ host integration (SPIR-V / MSL) |
 | `shader-guide` | `skills/shader-guide/` | Creative GLSL effects: SDF, ray marching, procedural generation, lighting, simulation, post |
@@ -128,6 +129,7 @@ Several installed skills cross-link as companions — install related skills tog
 | GPU rendering | `gpu-rendering-guide`, `vulkan-dev`, `slang-dev`, `shader-guide`, `glsl-coding`, `usd-hydra2-dev` | Renderer architecture → `Vk*` implementation → Slang shaders → creative GLSL effects / GLSL language → OpenUSD Hydra 2.0 scene-index consumption |
 | Painting engines | `mypaint-engine-dev`, `krita-engine-dev`, `gpu-rendering-guide` | App-specific stroke/dab paths (MyPaint or Krita) → tiled compositing and parity → GPU surface/display strategy |
 | Qt desktop | `qt-dev`, `qt-ui-guide`, `cpp-coding`, `vulkan-dev`, `gpu-rendering-guide` | UI/UX design and `.ui` review → Widgets/CMake implementation → C++ idioms → viewport/Vulkan integration → renderer architecture |
+| Product UI/UX | `ui-ux-designer`, `qt-ui-guide`, `android-dev`, `qt-dev` | Cross-platform UI/UX design, critique, and design systems → Qt Widgets UI specifics → Compose implementation → Widgets/CMake implementation |
 | Kotlin/JVM | `kotlin-coding`, `gradle-dev`, `gradle-android-dev` | Language/stdlib/API design and tests (frameworks, coroutine tests, flakes) → Gradle build engineering → AGP variants, lint, R8 |
 | Android | `android-dev`, `android-ndk-dev`, `android-vulkan-dev`, `kotlin-coding`, `gradle-android-dev`, `vulkan-dev`, `gpu-rendering-guide` | App Kotlin/Compose → NDK/JNI → Android Vulkan → language/tests/AGP → generic Vulkan API → renderer architecture |
 | Git workflow | `commit-message-writer`, `git-guide`, `git-merge-guide`, `code-reviewer`, `techdoc-reviewer`, `github-guide` | Draft commit messages → git mechanics (commit/push/rebase/worktrees) → deep local merge/rebase integration → structured diff review → documentation truth/sync when reader-visible contracts change → GitHub delivery (`gh pr create`, PR authoring defaults, post review, resolve threads). PR authoring defaults are GitHub-delivery-scoped; GitLab/Azure DevOps MRs are host tooling outside the catalog |

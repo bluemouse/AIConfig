@@ -1,0 +1,134 @@
+[
+  {
+    "query": "design a modern onboarding flow for our new SaaS web app with empty and error states",
+    "should_trigger": true,
+    "split": "train",
+    "rationale": "direct: new screen/flow design with state coverage"
+  },
+  {
+    "query": "review this dashboard mockup for visual hierarchy, contrast, and accessibility before we build it",
+    "should_trigger": true,
+    "split": "train",
+    "rationale": "direct: UI/UX review/critique with accessibility"
+  },
+  {
+    "query": "set up a design token system for our React component library with dark mode support",
+    "should_trigger": true,
+    "split": "train",
+    "rationale": "direct: design system / token architecture"
+  },
+  {
+    "query": "our mobile app settings screen feels cluttered, redesign the information architecture and reduce cognitive load",
+    "should_trigger": true,
+    "split": "train",
+    "rationale": "direct: redesign with IA and cognitive-load focus"
+  },
+  {
+    "query": "improve our form validation UX: inline errors, focus management, and preserved input on failure",
+    "should_trigger": true,
+    "split": "train",
+    "rationale": "direct: interaction pattern improvement"
+  },
+  {
+    "query": "our landing page looks like every AI-generated template with icon cards and gradient headlines, make it distinctive",
+    "should_trigger": true,
+    "split": "train",
+    "rationale": "direct: anti-slop / bolder design direction"
+  },
+  {
+    "query": "score our admin dashboard against Nielsen's usability heuristics and report the weak spots",
+    "should_trigger": true,
+    "split": "train",
+    "rationale": "direct: heuristic critique scoring"
+  },
+  {
+    "query": "review this Qt Widgets settings dialog .ui file for keyboard focus order and QFormLayout management",
+    "should_trigger": false,
+    "split": "train",
+    "rationale": "near-miss: Qt Widgets UI/UX defers to qt-ui-guide"
+  },
+  {
+    "query": "implement a Compose ViewModel with StateFlow and SavedStateHandle for the profile screen",
+    "should_trigger": false,
+    "split": "train",
+    "rationale": "near-miss: Android architecture/implementation -> android-dev"
+  },
+  {
+    "query": "fix the z-index stacking context bug where our CSS dropdown renders behind the sticky table header",
+    "should_trigger": false,
+    "split": "train",
+    "rationale": "near-miss: targeted CSS layout bug fix, not UI/UX design or review"
+  },
+  {
+    "query": "profile and fix unnecessary React re-renders in our data grid using memoization and virtualization",
+    "should_trigger": false,
+    "split": "train",
+    "rationale": "near-miss: frontend runtime performance debugging, not UX design"
+  },
+  {
+    "query": "migrate our Tailwind v3 config file to Tailwind v4 CSS-first @theme syntax without changing any visual styles",
+    "should_trigger": false,
+    "split": "train",
+    "rationale": "near-miss: build/config migration explicitly preserving existing design"
+  },
+  {
+    "query": "set up Playwright end-to-end tests and Storybook Chromatic snapshots for the login form",
+    "should_trigger": false,
+    "split": "train",
+    "rationale": "near-miss: UI test automation setup, not design or UX critique"
+  },
+  {
+    "query": "fix the memory leak in our React useEffect cleanup and stale closure in the fetch handler",
+    "should_trigger": false,
+    "split": "train",
+    "rationale": "near-miss: React runtime bug fix with no UI/UX change"
+  },
+  {
+    "query": "critique our mobile checkout flow where users abandon at payment, walking through as a first-timer and a distracted one-handed user",
+    "should_trigger": true,
+    "split": "validation",
+    "rationale": "validation positive: UX flow diagnosis and persona walkthrough"
+  },
+  {
+    "query": "our design system has five different grays and three button styles, consolidate the tokens and typography scale",
+    "should_trigger": true,
+    "split": "validation",
+    "rationale": "validation positive: design system consistency work"
+  },
+  {
+    "query": "audit our web app for WCAG 2.2 AA contrast, focus-not-obscured behind sticky headers, and dialog focus trapping",
+    "should_trigger": true,
+    "split": "validation",
+    "rationale": "validation positive: UI accessibility audit"
+  },
+  {
+    "query": "should our Electron desktop settings panel use a tree view or a master-detail split, and how should it handle macOS vs Windows conventions",
+    "should_trigger": true,
+    "split": "validation",
+    "rationale": "validation positive: desktop UI structure and platform conventions"
+  },
+  {
+    "query": "implement this finalized Figma button component in React exactly to the redlines with no design changes",
+    "should_trigger": false,
+    "split": "validation",
+    "rationale": "validation near-miss: mechanical implementation of finalized spec"
+  },
+  {
+    "query": "configure Qt 6 CMake qt_add_executable with AUTOUIC and embed a QVulkanWindow inside QMainWindow",
+    "should_trigger": false,
+    "split": "validation",
+    "rationale": "validation near-miss: Qt C++/CMake implementation -> qt-dev"
+  },
+  {
+    "query": "wire up Android 16 CameraX preview and Photo Picker permissions with enableEdgeToEdge in MainActivity",
+    "should_trigger": false,
+    "split": "validation",
+    "rationale": "validation near-miss: Android SDK implementation -> android-dev"
+  },
+  {
+    "query": "redesign our Qt Designer MainWindow.ui to use QSplitter and QDockWidget panes for the inspector",
+    "should_trigger": false,
+    "split": "validation",
+    "rationale": "validation near-miss: Qt Widgets UI design defers to qt-ui-guide"
+  }
+]

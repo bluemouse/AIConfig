@@ -80,5 +80,6 @@ Load only what the task needs:
 
 ## Companion Skills
 
+- [ui-ux-designer](../ui-ux-designer/SKILL.md) — cross-platform web, mobile, and desktop UI/UX design systems and critiques
 - [qt-dev](../qt-dev/SKILL.md) — C++/CMake Widgets implementation after design is settled
 - [cpp-coding](../cpp-coding/SKILL.md) — non-Qt C++ when UI work touches shared engine code
