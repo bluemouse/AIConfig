@@ -8,7 +8,7 @@ skill's priority order when these conflict.
 Three layers, always in this direction:
 
 1. **Primitive** — the raw scale: `gray-50…900`, `space-1…N`, `radius-sm…xl`, `duration-fast/slow`.
-2. **Semantic** — role-based aliases: `surface`, `surface-raised`, `on-surface`, `on-surface-muted`, `primary`, `on-primary`, `accent`, `border`, `status-success/warning/danger/info`, `text-primary/secondary`. Components consume only semantic tokens.
+2. **Semantic** — role-based aliases: `surface`, `surface-raised`, `on-surface`, `on-surface-muted` (or `text-primary/secondary`), `primary`, `on-primary`, `accent`, `border`, `status-success/warning/danger/info`. Components consume only semantic tokens.
 3. **Component** (optional) — per-component aliases: `button-primary-bg`, `card-border`.
 
 Rules:

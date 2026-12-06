@@ -4,11 +4,13 @@ Default rubric, checklist, and report format for UI/UX reviews and critiques. In
 the actual artifact (code, mockup, or screenshot) before applying; cite the exact file,
 component, or screen for every finding.
 
-**When to add `critique-methods.md`**: use this file alone for standard screen/PR/mockup
-reviews. Add `critique-methods.md` when the user asks for a deep UX audit, Nielsen
-heuristic scoring, cognitive-load diagnosis, or persona walkthroughs — and roll all
-findings into one deduplicated Critical → Low report below (never emit duplicate
-findings from both checklists).
+**When to add `critique-methods.md` or `craft-floor.md`**: use this file alone for
+standard screen/PR/mockup reviews. Add `critique-methods.md` when the user asks for a
+deep UX audit, Nielsen heuristic scoring, cognitive-load diagnosis, or persona
+walkthroughs; add `craft-floor.md` when reviewing built UI or Persuade/Experience
+surfaces for anti-slop patterns, copy discipline, and content truth. Roll all findings
+into one deduplicated Critical → Low report below (never emit duplicate findings across
+checklists).
 
 ## Severity rubric
 

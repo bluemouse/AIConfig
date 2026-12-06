@@ -39,7 +39,7 @@ happy path.
 
 A pinned brief (brand, era, palette, fonts, or aesthetic the user explicitly committed
 to) wins over taste and over any stylistic default in the references. Only accessibility
-(WCAG 2.2 AA floor) and destructive-action safety are non-negotiable.
+(WCAG 2.2 AA floor), destructive-action safety, and content truth are non-negotiable.
 
 ## Surface modes
 
@@ -66,7 +66,7 @@ Canonical values and detailed patterns live in `references/` — load them on de
 - **Visual system** (`references/design-foundations.md`): three-layer semantic tokens (never raw hex/px in components), mode-appropriate type and spacing scales, accessible color and dark-mode token remapping, one consistent vector icon set.
 - **Interaction & states** (`references/interaction-patterns.md`): full state coverage (loading, empty, error, partial, disabled, success, destructive confirmation), timely feedback, blur-validated forms, predictable navigation, data-table UX, and purposeful reduced-motion-safe animation.
 - **Accessibility** (`references/accessibility.md`): WCAG 2.2 AA contrast, keyboard operability, visible unobscured focus, dialog focus management, platform touch targets, semantic labels, color independence, and i18n/RTL resilience.
-- **Craft floor** (`references/craft-floor.md`): before delivering built UI, run the rendered verification checks and refuse generic AI-slop defaults (scoped by platform and surface mode).
+- **Craft floor** (`references/craft-floor.md`): before delivering built UI, run the rendered verification checks in a bounded fix loop, refuse generic AI-slop defaults, and keep content truthful — no fabricated social proof, stand-ins labeled (scoped by platform and surface mode).
 
 ## Output rules
 
@@ -75,7 +75,8 @@ findings Critical → High → Medium → Low per `references/review-checklist.m
 files/components/screens, and prefer targeted fixes over rewrites. For new designs,
 deliver a specification per `references/design-spec-template.md` that an implementing
 skill or developer can act on directly. Label assumptions; make reasonable assumptions
-for ambiguous product behavior rather than blocking.
+for ambiguous product behavior rather than blocking. When checks could not run or
+stand-ins were used, list them explicitly.
 
 ## Repository-aware behavior
 
