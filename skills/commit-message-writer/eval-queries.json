@@ -138,6 +138,30 @@
     "rationale": "validation positive: staged workflow context; message must restate intent, not cite the plan"
   },
   {
+    "query": "commit this",
+    "should_trigger": true,
+    "split": "validation",
+    "rationale": "validation positive: bare commit request implies drafting the message first"
+  },
+  {
+    "query": "commit and push the auth changes",
+    "should_trigger": true,
+    "split": "validation",
+    "rationale": "validation positive: commit phrasing with push; drafting still required before committing"
+  },
+  {
+    "query": "commit the staged changes",
+    "should_trigger": true,
+    "split": "validation",
+    "rationale": "validation positive: commit phrasing with explicit staged scope"
+  },
+  {
+    "query": "commit with the message fix: handle empty input, I already wrote it",
+    "should_trigger": false,
+    "split": "validation",
+    "rationale": "validation negative: message already supplied, only execution remains -> git-guide"
+  },
+  {
     "query": "implement the JWT refresh endpoint in Python with pytest tests",
     "should_trigger": false,
     "split": "validation",

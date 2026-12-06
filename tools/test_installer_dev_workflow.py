@@ -6,6 +6,8 @@ from __future__ import annotations
 import importlib.util
 import json
 import os
+import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -835,6 +837,174 @@ class CopyPathIgnoreNonRuntimeTests(unittest.TestCase):
                 "SOURCES.md",
             ):
                 self.assertFalse((dest / excluded).exists(), f"{excluded} must be excluded")
+
+
+class CommitMsgHookTests(unittest.TestCase):
+    """Installing/uninstalling commit-message-writer manages its commit-msg hook."""
+
+    HOOK_MARKER = "Installed by the commit-message-writer skill"
+
+    def _write_hook_source(self, source: Path) -> None:
+        """Copy the real hook scripts into a temp source skill package."""
+        scripts_src = (
+            TOOLS_DIR.parent
+            / "skills"
+            / "commit-message-writer"
+            / "scripts"
+        )
+        scripts_dest = (
+            source / ".agents" / "skills" / "commit-message-writer" / "scripts"
+        )
+        scripts_dest.mkdir(parents=True)
+        for name in ("commit_msg_hook.py", "lint_message.py"):
+            shutil.copy2(scripts_src / name, scripts_dest / name)
+        (scripts_dest.parent / "SKILL.md").write_text(
+            "---\nname: commit-message-writer\ndescription: drafts commits\n---\n\n"
+            "# commit-message-writer\n",
+            encoding="utf-8",
+        )
+
+    def _git_init(self, target: Path) -> None:
+        subprocess.run(["git", "init", "-q", str(target)], check=True)
+
+    def test_install_into_git_target_installs_hook(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "source"
+            target = Path(tmp) / "target"
+            self._write_hook_source(source)
+            self._git_init(target)
+
+            original_root = mod.REPO_ROOT
+            mod.REPO_ROOT = source
+            try:
+                code, message = mod.run_operation(
+                    target=target,
+                    skills=["commit-message-writer"],
+                    agents=[],
+                    commands=[],
+                )
+            finally:
+                mod.REPO_ROOT = original_root
+
+            self.assertEqual(code, 0, message)
+            hook = target / ".git" / "hooks" / "commit-msg"
+            self.assertTrue(hook.is_file())
+            self.assertIn(self.HOOK_MARKER, hook.read_text(encoding="utf-8"))
+            # The stub records the target's own installed lint path first.
+            self.assertIn(
+                str(target / ".agents" / "skills" / "commit-message-writer" / "scripts" / "lint_message.py"),
+                hook.read_text(encoding="utf-8"),
+            )
+
+    def test_install_into_non_git_target_warns_and_skips(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "source"
+            target = Path(tmp) / "target"
+            self._write_hook_source(source)
+
+            original_root = mod.REPO_ROOT
+            mod.REPO_ROOT = source
+            try:
+                code, message = mod.run_operation(
+                    target=target,
+                    skills=["commit-message-writer"],
+                    agents=[],
+                    commands=[],
+                )
+            finally:
+                mod.REPO_ROOT = original_root
+
+            self.assertEqual(code, 0, message)
+            self.assertIn("not a git repository", message)
+
+    def test_uninstall_removes_hook(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "source"
+            target = Path(tmp) / "target"
+            self._write_hook_source(source)
+            self._git_init(target)
+
+            original_root = mod.REPO_ROOT
+            mod.REPO_ROOT = source
+            try:
+                code, message = mod.run_operation(
+                    target=target,
+                    skills=["commit-message-writer"],
+                    agents=[],
+                    commands=[],
+                )
+                self.assertEqual(code, 0, message)
+                code, message = mod.run_operation(
+                    target=target,
+                    skills=["commit-message-writer"],
+                    agents=[],
+                    commands=[],
+                    uninstall=True,
+                )
+            finally:
+                mod.REPO_ROOT = original_root
+
+            self.assertEqual(code, 0, message)
+            self.assertFalse((target / ".git" / "hooks" / "commit-msg").exists())
+
+    def test_uninstall_leaves_foreign_hook_in_place(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "source"
+            target = Path(tmp) / "target"
+            self._write_hook_source(source)
+            self._git_init(target)
+            foreign = target / ".git" / "hooks" / "commit-msg"
+            foreign.parent.mkdir(parents=True, exist_ok=True)
+            foreign.write_text("#!/bin/sh\necho custom\n", encoding="utf-8")
+
+            original_root = mod.REPO_ROOT
+            mod.REPO_ROOT = source
+            try:
+                code, message = mod.run_operation(
+                    target=target,
+                    skills=["commit-message-writer"],
+                    agents=[],
+                    commands=[],
+                    uninstall=True,
+                )
+            finally:
+                mod.REPO_ROOT = original_root
+
+            self.assertEqual(code, 0, message)
+            self.assertTrue(foreign.is_file())
+            self.assertIn("not this skill's hook", message)
+
+    def test_installed_hook_blocks_empty_message(self) -> None:
+        """The stub must fall through to the lint on an empty message file
+        (cr-003): `read` failure must not exit 0 and wave the message through."""
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "source"
+            target = Path(tmp) / "target"
+            self._write_hook_source(source)
+            self._git_init(target)
+
+            original_root = mod.REPO_ROOT
+            mod.REPO_ROOT = source
+            try:
+                code, message = mod.run_operation(
+                    target=target,
+                    skills=["commit-message-writer"],
+                    agents=[],
+                    commands=[],
+                )
+            finally:
+                mod.REPO_ROOT = original_root
+            self.assertEqual(code, 0, message)
+
+            empty_msg = Path(tmp) / "empty-message"
+            empty_msg.write_text("", encoding="utf-8")
+            proc = subprocess.run(
+                [str(target / ".git" / "hooks" / "commit-msg"), str(empty_msg)],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(proc.returncode, 1, proc.stderr)
+            self.assertIn("empty message", proc.stderr)
 
 
 if __name__ == "__main__":

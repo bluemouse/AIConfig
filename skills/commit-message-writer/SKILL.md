@@ -1,6 +1,6 @@
 ---
 name: commit-message-writer
-description: "Draft Conventional Commit messages (subject + body) from staged changes, the working tree, a commit, or a commit range ('draft commit msg', 'write commit message'); asks before running `git commit` unless explicitly authorized."
+description: "Draft Conventional Commit messages (subject + body) from staged changes, the working tree, a commit, or a commit range ('draft commit msg', 'write commit message', 'commit this', 'commit the changes', 'commit and push', 'commit these files', 'commit the staged changes', 'commit the work'); asks before running `git commit` unless explicitly authorized."
 ---
 
 # Commit Message Writer
@@ -73,3 +73,16 @@ Do not run `git commit`, `git add`, `git push`, amend, or force-push until the
 user confirms the draft — or explicitly asked to commit in the invoking
 message. On confirmation: stage only files in scope, use a HEREDOC for
 multi-line messages, and never `--no-verify` unless requested.
+
+## Mechanical backstop
+
+The lint is also available as a `commit-msg` hook, so violations fail the
+commit even when this skill was never loaded: a `pre-commit` hook cannot
+see the message, but `commit-msg` receives the draft message file. Install
+it per repository with `python <SKILL_ROOT>/scripts/commit_msg_hook.py
+install` (uninstall with `uninstall`; `--force` replaces a foreign hook) —
+the distribution installer (`tools/installer.py`) installs and removes it
+automatically whenever this skill is installed into or removed from a git
+repository target. Merge, revert, and `fixup!`/`squash!` commits are
+exempt. When the hook is installed, treat its output as authoritative —
+fix the message rather than bypassing the hook.

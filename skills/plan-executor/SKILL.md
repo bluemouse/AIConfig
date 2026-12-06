@@ -25,7 +25,7 @@ Execute an implementation plan and produce an implementation report — do not a
 
 - Require a readable implementation plan (inline or file path); ask for it if missing.
 - Stay on the current git branch — never create, switch, or rename branches unless explicitly asked.
-- Never commit, push, deploy, migrate production data, run destructive commands, or use unapproved secrets/external writes unless explicitly asked.
+- Never commit, push, deploy, migrate production data, run destructive commands, or use unapproved secrets/external writes unless explicitly asked. When explicitly asked to commit, draft the message per [../commit-message-writer/SKILL.md](../commit-message-writer/SKILL.md) and follow [../git-guide/SKILL.md](../git-guide/SKILL.md) for the commit mechanics — never invent a message inline.
 - Inspect `git status --short` before editing; stop and ask if unrelated dirty files overlap planned write paths, otherwise preserve them untouched.
 - Follow the plan unless unsafe, impossible, internally inconsistent, or contradicted by repository state (prefer the plan's intent with a safer repo-consistent path over blind wording).
 - Run stated and touched-area verifications, and produce an implementation report even if execution is partial or blocked.

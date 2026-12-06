@@ -110,7 +110,9 @@
     "plan-executor": {
       "depends": [
         "agent-runner",
+        "commit-message-writer",
         "debugging-guide",
+        "git-guide",
         "git-merge-guide",
         "prompt-clarifier",
         "test-driven-dev-guide"

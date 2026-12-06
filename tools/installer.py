@@ -43,6 +43,7 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import sys
 import yaml
 from collections.abc import Callable, Iterable, Sequence
@@ -2400,6 +2401,123 @@ def format_result(
     return "\n".join(lines)
 
 
+# The commit-message-writer skill ships a commit-msg git hook that lints
+# commit messages mechanically (a pre-commit hook cannot see the message).
+# Installing or uninstalling the skill in a git-repository target manages
+# the hook with it, so distributed installs get the backstop automatically.
+COMMIT_MSG_HOOK_SKILL = "commit-message-writer"
+COMMIT_MSG_HOOK_MARKER = "Installed by the commit-message-writer skill"
+
+
+def _target_git_common_dir(target_root: Path) -> Path | None:
+    """Return the target's absolute git common dir, or None outside a repo."""
+    try:
+        proc = subprocess.run(
+            [
+                "git",
+                "-C",
+                str(target_root),
+                "rev-parse",
+                "--path-format=absolute",
+                "--git-common-dir",
+            ],
+            capture_output=True,
+            text=True,
+        )
+    except FileNotFoundError:
+        # No git binary on PATH: the installer worked git-less before this
+        # helper existed — treat as "cannot determine", not a crash.
+        return None
+    if proc.returncode != 0:
+        return None
+    path = Path(proc.stdout.strip())
+    # Relative output is relative to target_root (git ran with -C).
+    return path if path.is_absolute() else (target_root / path).resolve()
+
+
+def _commit_msg_hook_script(target_root: Path) -> Path:
+    return (
+        target_root
+        / SHARED_SKILL_DIR.format(name=COMMIT_MSG_HOOK_SKILL)
+        / "scripts"
+        / "commit_msg_hook.py"
+    )
+
+
+def commit_msg_hook_install_lines(
+    target_root: Path, *, dry_run: bool
+) -> tuple[list[str], list[str]]:
+    """Install the commit-msg lint hook in a git-repository target.
+
+    Runs only when the installed skill package carries the hook script
+    (minimal or older sources predate it). Returns (installed, warnings).
+    """
+    hook_script = _commit_msg_hook_script(target_root)
+    if not hook_script.is_file():
+        return [], []
+    git_dir = _target_git_common_dir(target_root)
+    if git_dir is None:
+        return [], [
+            "commit-msg hook: skipped (target is not a git repository; "
+            f"run 'python {format_rel(hook_script, target_root)} install' after git init)"
+        ]
+    hook_path = git_dir / "hooks" / "commit-msg"
+    rel_hook = f"{format_rel(hook_path, target_root)} (commit-message-writer lint hook)"
+    if dry_run:
+        return [rel_hook], []
+    proc = subprocess.run(
+        [sys.executable, str(hook_script), "install", "--root", str(target_root)],
+        capture_output=True,
+        text=True,
+    )
+    if proc.returncode == 0:
+        return [rel_hook], []
+    detail = (proc.stderr.strip().splitlines() or ["unknown error"])[-1]
+    return [], [f"commit-msg hook: {detail}"]
+
+
+def commit_msg_hook_uninstall_lines(
+    target_root: Path, *, dry_run: bool
+) -> tuple[list[str], list[str]]:
+    """Remove the skill's commit-msg hook from the target, if present.
+
+    Uses the target's installed script when it survives the skill removal,
+    else this repo's installed copy — the marker check makes either safe.
+    Returns (removed, warnings).
+    """
+    git_dir = _target_git_common_dir(target_root)
+    if git_dir is None:
+        return [], []
+    hook_path = git_dir / "hooks" / "commit-msg"
+    if not hook_path.exists():
+        return [], []
+    hook_text = hook_path.read_text(encoding="utf-8")
+    if COMMIT_MSG_HOOK_MARKER not in hook_text:
+        return [], [
+            f"commit-msg hook: {format_rel(hook_path, target_root)} is not "
+            "this skill's hook; left in place"
+        ]
+    if dry_run:
+        return [format_rel(hook_path, target_root)], []
+    script = _commit_msg_hook_script(target_root)
+    if not script.is_file():
+        script = _commit_msg_hook_script(REPO_ROOT)
+    if not script.is_file():
+        return [], [
+            "commit-msg hook: remove "
+            f"{format_rel(hook_path, target_root)} manually (hook script not found)"
+        ]
+    proc = subprocess.run(
+        [sys.executable, str(script), "uninstall", "--root", str(target_root)],
+        capture_output=True,
+        text=True,
+    )
+    if proc.returncode == 0:
+        return [format_rel(hook_path, target_root)], []
+    detail = (proc.stderr.strip().splitlines() or ["unknown error"])[-1]
+    return [], [f"commit-msg hook: {detail}"]
+
+
 def run_operation(
     *,
     target: Path,
@@ -2429,6 +2547,10 @@ def run_operation(
         result.orphaned_skills = orphaned_skills(
             target, result, dry_run=dry_run
         )
+        if COMMIT_MSG_HOOK_SKILL in {slugify_name(name) for name in skills}:
+            removed, warnings = commit_msg_hook_uninstall_lines(target, dry_run=dry_run)
+            result.removed.extend(removed)
+            result.warnings.extend(warnings)
     else:
         result = install_items(
             source_root=REPO_ROOT,
@@ -2442,6 +2564,10 @@ def run_operation(
             allow_self=allow_self,
         )
         result.dependency_added = list(dependency_added)
+        if COMMIT_MSG_HOOK_SKILL in {slugify_name(name) for name in skills}:
+            installed, warnings = commit_msg_hook_install_lines(target, dry_run=dry_run)
+            result.installed.extend(installed)
+            result.warnings.extend(warnings)
 
     message = format_result(result, uninstall=uninstall, dry_run=dry_run)
     if result.errors:
