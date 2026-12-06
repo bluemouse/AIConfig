@@ -81,6 +81,23 @@ Classify gaps as:
 - **major:** missing platform, integration, failure-path, or concurrency coverage.
 - **minor:** missing low-risk edge case or documentation of manual verification.
 
+## Examples
+
+Input — requirement "expired tokens are rejected" is implemented, but no
+test exercises an expired token.
+
+Output — the audit finding shape, verdict gated on evidence:
+
+```markdown
+Requirement R2 (expired tokens rejected): implemented in
+auth/token.py:31; no focused test exercises expiry — test gap
+(blocker: core requirement without a failing-first test).
+Commands run: pytest tests/auth/ -q → 12 passed (none touch expiry).
+Verdict: fail — requirement coverage incomplete; add the expiry test
+and re-audit. Never report pass while a core requirement lacks test
+evidence.
+```
+
 ## Platform and stack selection
 
 Load `<SKILL_ROOT>/references/test-command-matrix.md` to choose commands by platform or tech stack. Prefer repository-specific commands from docs or CI over generic commands. When multiple stacks exist, run commands for the affected stack and any integration boundary touched by the change.

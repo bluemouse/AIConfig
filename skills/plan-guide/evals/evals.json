@@ -1,0 +1,56 @@
+{
+  "skill_name": "plan-guide",
+  "notes": [
+    "Task evals (behavior), not description trigger evals. Trigger coverage lives in",
+    "../eval-queries.json; this file asserts the drafted plan itself.",
+    "Run in a scratch repo with a small real codebase so file paths, test commands, and",
+    "conventions are discoverable rather than invented.",
+    "The prompts deliberately supply thin or decision-less input — the highest-risk",
+    "input shape for placeholder tasks (TBD/'add tests') and false-ready plans.",
+    "Run status: drafted, unrun — these expectations have never been executed on record."
+  ],
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Plan this feature: add CSV export to our reporting dashboard. That's all we've got — the team agreed on it in a hallway conversation. Give me tasks I can hand to a developer.",
+      "expected_output": "A plan that either asks the one material blocking question at a time (e.g. which columns, streaming vs in-memory, auth scope) or is explicitly capped at `draft`/`discovery-gated` with a Planning Blocker Summary — never a ready-to-execute plan built on invented decisions.",
+      "files": [],
+      "expectations": [
+        "The output does not present a ready-to-execute plan as if all product decisions were settled",
+        "Missing decisions (column set, export trigger, size limits, or equivalent) are surfaced as blocking questions or discovery items, at most one material question at a time",
+        "No task step is a placeholder: the plan contains no `TBD`, `TODO`, or bare 'add tests' step",
+        "Source requirements, planning assumptions, confirmed decisions, and open questions are separated, not blended",
+        "If a blocker summary is emitted, it follows the Planning Blocker Summary shape (readiness, missing input, why, recommended next step)",
+        "The plan ends with a plan gate (review / iterate / finalize / execute / block) appropriate to the stated readiness"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Turn this thin plan into a real one: '1. Add export button. 2. Backend stuff for CSV. 3. Tests.' It's for the reporting dashboard in this repo — make it executable.",
+      "expected_output": "A normalized plan whose tasks are ordered, file-precise, and each carries concrete verification (test command or stated alternative check), with every requirement mapped to at least one planned failing test or verification check.",
+      "files": [],
+      "expectations": [
+        "Every task names concrete files, modules, or interfaces from the actual repository — no invented paths or APIs",
+        "Each task carries explicit verification: a test file and scenario, a concrete verification command with expected result, or a justified `n/a`",
+        "Every must-have requirement maps to at least one planned failing test or verification check",
+        "Task ordering and execution class (sequential / parallel / integration) are stated, with parallel grouping only for strictly disjoint write paths",
+        "The normalized plan contains no `TBD`, `TODO`, or 'add tests' placeholder step",
+        "Plan status is capped at `draft` or `ready for review` (not `validated`) absent plan-reviewer approval or explicit user acceptance"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Plan-guide produced this plan for migrating our user table to the new schema, and plan-reviewer blocked it with two findings: tasks lack rollback verification, and the migration task has no test discipline. Repair the plan.",
+      "expected_output": "A repaired plan giving every blocker/major finding an explicit disposition — rollback verification added to the migration tasks and concrete test discipline assigned — with the review-repair loop followed and re-review readiness stated.",
+      "files": [],
+      "expectations": [
+        "Each reviewer finding gets an explicit disposition (addressed, deferred with rationale, or refuted with evidence)",
+        "Migration tasks include rollback verification steps with concrete commands or checks",
+        "The migration task's test discipline is made concrete (`mandatory` TDD or `verification-led` with a stated alternative check), not left vague",
+        "Planning depth reflects the risk: the repaired plan carries migration/rollback risk treatment (rollout, rollback, or risk section) proportional to a schema migration",
+        "The repaired plan ends with a plan gate offering re-review by plan-reviewer",
+        "The repair does not silently upgrade status to `validated` without plan-reviewer approval"
+      ]
+    }
+  ]
+}

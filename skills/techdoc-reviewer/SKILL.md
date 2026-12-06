@@ -120,6 +120,23 @@ presenting speculation as a defect. Severities (detailed in the rubric):
 Do not report a style preference, an unchanged unrelated document, or a hypothetical gap with
 no reasonable evidence that readers need the claimed information.
 
+## Examples
+
+Input — README claims `npm start` launches the dev server, but
+`package.json` defines the script as `dev`.
+
+Output — the finding shape it emits:
+
+```markdown
+Finding: README "Getting started" says `npm start` launches the dev
+server; package.json defines the start script as a production runner
+and `dev` as the dev server.
+Severity: major — drift type: contradiction.
+Doc location: README.md §Getting started; evidence: package.json
+scripts. Impact: a new contributor runs the wrong server and sees
+stale builds. Fix: change the instruction to `npm run dev`.
+```
+
 ## Completion checklist
 
 Run after synchronization and while finalizing a review. Before finishing, confirm:

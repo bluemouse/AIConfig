@@ -92,3 +92,24 @@ Plan gate: choose one:
 ```
 
 When staged mode is recommended, insert `5. execute (staged): hand off to plan-executor in staged mode (per-stage implement→audit→review→commit loop)` and renumber `block` to `6`. Offer `execute` only when the plan is `validated`, or `conditionally validated` with explicitly accepted risks.
+
+## Examples
+
+Input — "Add password reset to the auth service."
+
+Output — the thin request normalized into plan skeleton fields (focused
+depth, no placeholder steps):
+
+```markdown
+Goal: users can reset a forgotten password via an emailed token.
+Scope: in — token issue/verify, expiry, tests; out — rate-limiting UI.
+Requirements: R1 issue token (15-min expiry); R2 single-use consumption.
+Test design: R1 → test_token_expiry (red: expiry not enforced); R2 →
+test_single_use.
+Tasks: pg-001 token model + expiry (verification-led); pg-002 single-use
+enforcement (mandatory TDD). Execution mode: linear. Status: ready for
+review.
+```
+
+A missing decision (e.g. which email provider) surfaces as a blocking
+question — never as a `TBD` step.

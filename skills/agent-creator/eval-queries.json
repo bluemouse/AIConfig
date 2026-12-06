@@ -1,0 +1,116 @@
+[
+  {
+    "query": "create a custom agent for reviewing database migrations before they ship",
+    "should_trigger": true,
+    "split": "train",
+    "rationale": "direct: author a custom agent from scratch"
+  },
+  {
+    "query": "I want to add a new subagent to our repo that runs the release checklist and reports blockers",
+    "should_trigger": true,
+    "split": "train",
+    "rationale": "direct: author an agent, casual phrasing, no skill named"
+  },
+  {
+    "query": "edit my existing migration-auditor agent to also check for missing rollback scripts",
+    "should_trigger": true,
+    "split": "train",
+    "rationale": "direct: edit an existing agent's body"
+  },
+  {
+    "query": "my custom agent keeps triggering on the wrong tasks — help me tune its trigger description",
+    "should_trigger": true,
+    "split": "train",
+    "rationale": "direct: description tuning for an agent"
+  },
+  {
+    "query": "validate the agents I bootstrapped under agents/ before installing them",
+    "should_trigger": true,
+    "split": "train",
+    "rationale": "direct: validate bootstrap agent packages"
+  },
+  {
+    "query": "explain how the dual-target agent layout works — where do the .claude/agents and .github/agents copies come from",
+    "should_trigger": true,
+    "split": "train",
+    "rationale": "direct: explain portable agent layout"
+  },
+  {
+    "query": "scaffold an agent that triages flaky test failures and dispatches reruns with the right labels",
+    "should_trigger": true,
+    "split": "train",
+    "rationale": "direct: scaffold a purpose-built agent"
+  },
+  {
+    "query": "improve my deploy-auditor agent based on these eval results — it missed two of five test prompts",
+    "should_trigger": true,
+    "split": "train",
+    "rationale": "direct: iterate on an existing agent from eval evidence"
+  },
+  {
+    "query": "install my bootstrapped agent from agents/pdf-auditor into both Claude Code and Copilot",
+    "should_trigger": true,
+    "split": "validation",
+    "rationale": "direct: install bootstrap agent to dual targets"
+  },
+  {
+    "query": "I need a little helper agent that formats our API reference docs before each PR",
+    "should_trigger": true,
+    "split": "validation",
+    "rationale": "casual: no skill named, agent authoring clearly needed"
+  },
+  {
+    "query": "create a skill that drafts SQL queries from natural language for our analytics team",
+    "should_trigger": false,
+    "split": "train",
+    "rationale": "near-miss: authoring a skill, not an agent — skill-creator"
+  },
+  {
+    "query": "add a /deploy slash command that runs our deploy checklist and posts the result",
+    "should_trigger": false,
+    "split": "train",
+    "rationale": "near-miss: slash command authoring — command-creator"
+  },
+  {
+    "query": "evaluate my skill's description with trigger evals and improve its discovery",
+    "should_trigger": false,
+    "split": "train",
+    "rationale": "near-miss: eval/tune a skill description — skill-creator"
+  },
+  {
+    "query": "review my staged changes for security issues before I push",
+    "should_trigger": false,
+    "split": "train",
+    "rationale": "near-miss: diff review — code-reviewer"
+  },
+  {
+    "query": "how do I invoke the code-reviewer agent on my current diff?",
+    "should_trigger": false,
+    "split": "train",
+    "rationale": "near-miss: using an existing agent, one-step answer, not authoring one"
+  },
+  {
+    "query": "draft a commit message for the agent files I just staged",
+    "should_trigger": false,
+    "split": "validation",
+    "rationale": "near-miss: shares 'agent' vocabulary but is commit drafting — commit-message-writer"
+  },
+  {
+    "query": "teach me how this repository's build pipeline and CI stages work",
+    "should_trigger": false,
+    "split": "validation",
+    "rationale": "near-miss: codebase learning — code-professor"
+  },
+  {
+    "query": "write a system prompt for a customer-support chatbot persona",
+    "should_trigger": false,
+    "split": "validation",
+    "rationale": "near-miss: prompt writing for a chatbot, not a portable repo agent in the dual-target layout"
+  },
+  {
+    "query": "fix the failing test in my agent's install script",
+    "should_trigger": false,
+    "split": "validation",
+    "rationale": "near-miss: shares 'agent' vocabulary but is defect debugging — debugging-guide"
+  }
+]

@@ -1,5 +1,23 @@
 # Krita brush/stroke architecture map
 
+## Contents
+
+- Mental model
+- Major subsystems
+  - UI and tool input
+  - Image scheduler and stroke queue
+  - Paintop framework
+  - Default raster brush path
+  - Pixel storage and compositing
+  - Layers, nodes, projections, and canvas
+- Standard freehand raster stroke flow
+- Cross-cutting features
+  - Mirroring
+  - Wrap-around mode
+  - LOD painting
+  - Indirect painting and masking brushes
+  - Resources and presets
+
 ## Mental model
 
 Krita is a layered image editor with scheduled strokes, paint operation plugins, tiled paint devices, resource-backed presets, color-managed compositing, and a projection/canvas display system. A raster brush stroke is not a direct widget draw. It is a sequence of scheduled jobs that ultimately composite dabs into a target `KisPaintDevice`, mark dirty regions, update layer projections, and refresh the canvas.

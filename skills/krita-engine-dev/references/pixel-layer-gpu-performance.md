@@ -1,5 +1,26 @@
 # Pixel logic, layer system, GPU workflow, and performance
 
+## Contents
+
+- Pixel storage model
+- `extent()` vs `exactBounds()`
+- Temporary composition devices
+- Compositing path
+- Layer and projection system
+- GPU and canvas integration
+- Designing a GPU brush path
+  - Strategy 1: GPU dab generation, CPU compositing
+  - Strategy 2: GPU compositing into GPU-resident tiles
+  - Strategy 3: GPU projection only
+  - Strategy 4: full GPU document model
+- Live drawing performance hot paths
+  - Dab generation
+  - Compositing/blitting
+  - Dirty/projection/canvas updates
+- Resource management rules
+- Performance review checklist
+- Minimal manual benchmark scenarios
+
 ## Pixel storage model
 
 Krita's painting model is built around `KisPaintDevice`, not a flat framebuffer. A paint device is a facade over color-space-aware, sparse, tiled storage. For normal raster layers, the backing store is tile-based through `KisTiledDataManager`.

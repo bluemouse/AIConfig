@@ -2,6 +2,20 @@
 
 Use this guide when creating or reviewing skills that should work across GitHub Copilot and Claude Code.
 
+## Contents
+
+- Two-phase workflow
+- Single-root install
+- Tool notes
+- Directory structure
+- Shared skill template
+- Tool-specific paths
+- Worked example: bootstrap and install
+- Worked example: direct scaffold
+- Packaging
+- Notes on portability
+- Quality checklist
+
 ## Two-phase workflow
 
 Portable skills use **two phases**:

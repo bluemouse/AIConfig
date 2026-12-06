@@ -2,6 +2,21 @@
 
 Compact grammar-oriented checklist for Slang shader authoring. Not a replacement for the [normative spec](https://github.com/shader-slang/spec) or compiler diagnostics; verify uncertain constructs with `slangc`.
 
+## Contents
+
+- Source and Module Structure
+  - Multi-file modules (`__include`)
+  - Legacy modules (deprecated)
+- Lexical and Type Forms
+- Access Control
+- Expressions, Statements, and Local Bindings
+- Declarations and Entry Points
+- Structs, Classes, Interfaces, Generics
+- Capabilities and Target-Sensitive Code
+- Parameter Blocks and Host Interface
+- Stage Vocabulary
+- Common Syntax Mistakes to Catch
+
 ## Source and Module Structure
 
 Typical source-unit forms:

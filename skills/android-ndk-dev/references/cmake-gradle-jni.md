@@ -1,5 +1,18 @@
 # CMake, Gradle, JNI, and libraries
 
+## Contents
+
+- Use this file when
+- Gradle setup
+- 16 KB page-size compliance
+- Prefab dependencies
+- CMake defaults
+- JNI naming and registration
+- Marshaling strategy
+- Prebuilt libraries
+- ABI and app bundle rules
+- Common build failures
+
 ## Use this file when
 
 Use this reference when setting up an NDK module, adding C++ source, importing prebuilt libraries, writing Kotlin `external` functions, or packaging ABIs.

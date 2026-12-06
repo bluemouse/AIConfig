@@ -159,6 +159,60 @@ def validate_flat_root(skill_path: Path) -> str | None:
     return None
 
 
+def validate_references_linked(skill_path: Path, content: str) -> str | None:
+    """Every references/*.md file must be reachable from SKILL.md in one hop.
+
+    The hub property keeps every reference discoverable from SKILL.md so
+    agents landing there can find all bundled material (progressive
+    disclosure per skill-authoring best practices). A reference counts as
+    reachable when its filename appears in SKILL.md — as a Markdown link
+    target or as an inline code path, the repo's convention.
+    """
+    refs_dir = skill_path / "references"
+    if not refs_dir.is_dir():
+        return None
+
+    orphans = sorted(
+        ref.name
+        for ref in refs_dir.glob("*.md")
+        if not re.search(rf"(?<![\w-]){re.escape(ref.name)}", content)
+    )
+    if orphans:
+        return (
+            f"Reference file(s) not linked from SKILL.md: {', '.join(orphans)}. "
+            "Every references/*.md must be linked or mentioned in SKILL.md so "
+            "agents can discover it in one hop."
+        )
+    return None
+
+
+def validate_reference_tocs(skill_path: Path) -> str | None:
+    """Reference files over 150 lines need a table of contents near the top.
+
+    A TOC lets an agent that previews or partially reads a long reference
+    still see its full scope (skill-authoring best practices). Heading match
+    is case-insensitive: both '## Contents' and '## Table of contents' occur
+    in this repository.
+    """
+    refs_dir = skill_path / "references"
+    if not refs_dir.is_dir():
+        return None
+
+    toc_pattern = re.compile(r"^#{1,6}\s+(contents|table of contents)\s*$", re.I | re.M)
+    for ref in sorted(refs_dir.glob("*.md")):
+        text = ref.read_text(encoding="utf-8")
+        if len(text.splitlines()) <= 150:
+            continue
+        head = "\n".join(text.splitlines()[:30])
+        if not toc_pattern.search(head):
+            return (
+                f"Reference file 'references/{ref.name}' is over 150 lines and "
+                "has no table of contents. Add a '## Contents' section within "
+                "the first 30 lines listing its sections."
+            )
+    return None
+
+
 def validate_skill_dir(skill_path: Path, mode: str) -> tuple[bool, str]:
     """Validate a skill directory containing SKILL.md, in any kept mode."""
     root_error = validate_flat_root(skill_path)
@@ -181,6 +235,14 @@ def validate_skill_dir(skill_path: Path, mode: str) -> tuple[bool, str]:
     name = frontmatter["name"].strip()
     if skill_path.name != name:
         return False, f"Directory name '{skill_path.name}' must match frontmatter name '{name}'"
+
+    linked_error = validate_references_linked(skill_path, content)
+    if linked_error:
+        return False, linked_error
+
+    toc_error = validate_reference_tocs(skill_path)
+    if toc_error:
+        return False, toc_error
 
     return True, f"{MODE_LABELS[mode]} is valid!"
 

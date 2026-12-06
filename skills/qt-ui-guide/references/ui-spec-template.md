@@ -2,6 +2,23 @@
 
 Use this for a new screen, dialog, panel, or substantial redesign. Omit sections that do not apply.
 
+## Contents
+
+- 1. Purpose
+- 2. Entry and completion
+- 3. Primary workflow
+- 4. Information architecture
+- 5. Qt widget hierarchy
+- 6. Layout and resizing contract
+- 7. Controls and behavior
+- 8. Commands and shortcuts
+- 9. States
+- 10. Error and recovery model
+- 11. Accessibility
+- 12. Localization and high DPI
+- 13. C++ integration
+- 14. Acceptance criteria
+
 ## 1. Purpose
 
 - **Component/window:**

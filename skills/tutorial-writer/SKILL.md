@@ -86,6 +86,30 @@ guide's examples: symptom, cause, safe fix.
   explain after the reader sees something real.
 - Expected output and before/after evidence over vague claims like "faster."
 
+## Examples
+
+Input — "Write a quickstart for our Python SDK."
+
+Output — a lesson skeleton built on one running example, each step showing
+code, an observable result, then only the concepts that result makes
+necessary:
+
+```markdown
+# Quickstart: Python SDK
+
+[Two orientation paragraphs: reader, outcome, prerequisites.]
+
+## 1. Make your first call
+Goal: a 200 response. Code: install + 5-line client call.
+Result: response JSON printed. Explain: the auth model, just enough to
+read this example.
+
+## 2. Handle errors
+Goal: recover from a bad request. Smallest diff on the same example:
+try/except with the SDK's error class. Result: caught error printed.
+Explain: the error taxonomy.
+```
+
 ## Completion checklist
 
 Before delivering a tutorial, guide, or review, confirm:

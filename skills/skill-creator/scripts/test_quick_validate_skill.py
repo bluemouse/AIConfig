@@ -225,5 +225,111 @@ class CliTests(unittest.TestCase):
             self.assertEqual(main([str(skill_dir)]), 1)
 
 
+class ReferenceStructureTests(unittest.TestCase):
+    """References must be linked from SKILL.md (hub property) and long ones need a TOC."""
+
+    def _make_skill_with_reference(
+        self, parent: Path, ref_body: str, link: bool = True
+    ) -> Path:
+        body = "# Test Skill\n\nShared skill body.\n"
+        if link:
+            body += "\nSee [reference.md](reference.md).\n"
+        content = f"---\nname: {SKILL_NAME}\ndescription: {SKILL_DESCRIPTION}\n---\n\n{body}"
+        skill_dir = make_skill(parent, content=content)
+        refs = skill_dir / "references"
+        refs.mkdir()
+        (refs / "reference.md").write_text(ref_body, encoding="utf-8")
+        return skill_dir
+
+    def test_orphan_reference_fails(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            skill_dir = self._make_skill_with_reference(
+                Path(tmp) / "skills", "# Reference\n\nShort body.\n", link=False
+            )
+
+            valid, message = validate_skill(skill_dir)
+
+            self.assertFalse(valid)
+            self.assertIn("reference.md", message)
+            self.assertIn("linked", message)
+
+    def test_linked_reference_passes(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            skill_dir = self._make_skill_with_reference(
+                Path(tmp) / "skills", "# Reference\n\nShort body.\n", link=True
+            )
+
+            valid, message = validate_skill(skill_dir)
+
+            self.assertTrue(valid, msg=message)
+
+    def test_code_span_mention_passes(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            body = (
+                "# Test Skill\n\nShared skill body.\n\n"
+                "Read `references/reference.md` for details.\n"
+            )
+            content = f"---\nname: {SKILL_NAME}\ndescription: {SKILL_DESCRIPTION}\n---\n\n{body}"
+            skill_dir = make_skill(Path(tmp) / "skills", content=content)
+            refs = skill_dir / "references"
+            refs.mkdir()
+            (refs / "reference.md").write_text("# Reference\n\nShort body.\n", encoding="utf-8")
+
+            valid, message = validate_skill(skill_dir)
+
+            self.assertTrue(valid, msg=message)
+
+    def test_long_reference_requires_toc(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            long_body = "# Reference\n\n" + ("filler line\n\n" * 80)
+            skill_dir = self._make_skill_with_reference(
+                Path(tmp) / "skills", long_body, link=True
+            )
+
+            valid, message = validate_skill(skill_dir)
+
+            self.assertFalse(valid)
+            self.assertIn("reference.md", message)
+            self.assertIn("table of contents", message.lower())
+
+    def test_long_reference_with_toc_passes(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            long_body = (
+                "# Reference\n\n## Contents\n\n- Section one\n- Section two\n\n"
+                + ("filler line\n\n" * 80)
+            )
+            skill_dir = self._make_skill_with_reference(
+                Path(tmp) / "skills", long_body, link=True
+            )
+
+            valid, message = validate_skill(skill_dir)
+
+            self.assertTrue(valid, msg=message)
+
+    def test_toc_heading_match_is_case_insensitive(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            long_body = (
+                "# Reference\n\n## Table of contents\n\n- Section one\n\n"
+                + ("filler line\n\n" * 80)
+            )
+            skill_dir = self._make_skill_with_reference(
+                Path(tmp) / "skills", long_body, link=True
+            )
+
+            valid, message = validate_skill(skill_dir)
+
+            self.assertTrue(valid, msg=message)
+
+    def test_short_reference_without_toc_passes(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            skill_dir = self._make_skill_with_reference(
+                Path(tmp) / "skills", "# Reference\n\nShort body.\n", link=True
+            )
+
+            valid, message = validate_skill(skill_dir)
+
+            self.assertTrue(valid, msg=message)
+
+
 if __name__ == "__main__":
     unittest.main()

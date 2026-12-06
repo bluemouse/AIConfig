@@ -4,6 +4,20 @@ This document defines the JSON schemas used by skill-creator. For **description 
 
 ---
 
+## Contents
+
+- evals.json
+- eval_metadata.json
+- feedback.json
+- history.json
+- grading.json
+- metrics.json
+- timing.json
+- benchmark.json
+- comparison.json
+- analysis.json
+- Eval workspace layout and run loop
+
 ## evals.json
 
 Defines the evals for a skill. Located at `evals/evals.json` within the skill directory.
@@ -36,6 +50,8 @@ Defines the evals for a skill. Located at `evals/evals.json` within the skill di
 - `evals[].expectations`: List of verifiable statements
 
 Behavior evals may also live as human-readable prompt+expected-behavior rubrics in `evals/` (e.g. `evals/evaluation-cases.md`) — same purpose as `evals.json`, authored when a prose rubric beats JSON. Both are install-time excluded (bootstrap-only).
+
+**Run-status notes:** every eval set carries a note recording whether it has actually been run — `"run on <host>/<model> on <date>"` (e.g. `run on Claude Code/claude-sonnet-4 on 2025-06-01`) or `"drafted, unrun"` for sets authored but not yet executed. Put it in `notes` for `evals.json` sets or a leading line in `evaluation-cases.md`. Coverage of the catalog is enforced by `tools/test_eval_coverage.py`.
 
 ---
 

@@ -6,7 +6,8 @@
     "message itself, which no trigger eval can observe.",
     "Run in a scratch git repo whose staged change is a small, self-contained code edit.",
     "The prompts deliberately supply plan/research vocabulary — the highest-risk input",
-    "shape for leakage into the draft."
+    "shape for leakage into the draft.",
+    "Run status: drafted, unrun — these expectations have never been executed on record."
   ],
   "evals": [
     {

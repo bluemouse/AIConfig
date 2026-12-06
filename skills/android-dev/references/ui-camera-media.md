@@ -1,5 +1,20 @@
 # UI, camera, media, painting, and photography
 
+## Contents
+
+- Use this file when
+- Edge-to-edge and Android 16 insets
+- Predictive back
+- Compose screen structure
+- Camera API choice
+- CameraX preview in Compose
+- Image analysis and photo processing
+- Photo picker, MediaStore, and storage
+- Media playback and editing
+- Painting app defaults
+- Accessibility and adaptive UI
+- Common anti-patterns
+
 ## Use this file when
 
 Use this reference for Jetpack Compose UI, camera preview/capture, media playback, photo picking, painting canvases, image editing, and photography user flows.

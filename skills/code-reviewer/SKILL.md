@@ -36,6 +36,25 @@ Review code changes; do not implement fixes unless explicitly asked in a follow-
 4. Return a findings-first report following `<SKILL_ROOT>/references/review-report-template.md` (the single source of truth for sections, finding fields, severities, `root-cause-phase`, and verdict labels). State explicitly when no findings were discovered alongside residual risks or test gaps.
    - **Artifact path:** in chat by default; `.agents/plans/<feature-or-topic-slug>-code-review.md` when the user asks to save standalone; or the orchestrator-assigned path (e.g. `.agents/workflow/<slug>/40-code-review.md`) inside `dev-workflow-orchestrator`.
 
+## Examples
+
+One finding, poor vs strong:
+
+```markdown
+Poor: cr-003 — This error handling could be better.
+
+Strong: cr-003 — severity: major — correctness
+src/api/upload.ts:42 — the upload handler awaits `fs.writeFile` without
+a try/catch, so a full disk rejects the promise and crashes the worker
+mid-request, losing the already-streamed bytes. Wrap the write in
+try/catch and return a 507 so the client can retry.
+root-cause-phase: local — route: code-review-resolver
+```
+
+The strong form carries a stable id, severity, scope, exact location,
+why it matters (reader-visible consequence), a concrete fix, and the
+root-cause-phase and route fields the report template requires.
+
 ## Routing Findings, Re-review, and GitHub Delivery
 
 - **Routing findings back:**

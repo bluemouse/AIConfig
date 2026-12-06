@@ -2,6 +2,23 @@
 
 Use this rubric to assign severity, verdict, confidence, and execution readiness.
 
+## Contents
+
+- Severity levels
+- Verdict rules
+  - Stage-exit review verdicts
+- Confidence levels
+- Audit categories
+  - Source alignment
+  - Plan completeness
+  - Input-mode alignment
+  - Task quality
+  - Test design quality
+  - Verification quality
+  - Execution handoff quality
+  - Codebase spot-check quality
+- Finding format
+
 ## Severity levels
 
 | severity | meaning | execution impact | examples |

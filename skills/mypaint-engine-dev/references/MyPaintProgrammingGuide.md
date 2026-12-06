@@ -11,6 +11,25 @@ Read the focused references first (`architecture.md`, `brush-engine.md`, `surfac
 
 ---
 
+## Contents
+
+- 1. MyPaint App Build, Startup, and Bridge Details
+- 2. Complete `.myb` v3 Settings and Dynamic Inputs Catalog
+  - 2.1 All 63 Brush Settings (`libmypaint` 1.6.x / master)
+  - 2.2 All 18 Dynamic Mapping Inputs
+- 3. Parity-Critical Brush Core Math
+  - 3.1 Input Sanitization & Step Ordering
+  - 3.2 Logarithmic Speed Remap (`speed1`, `speed2`)
+  - 3.3 Radius Clamps, `opaque_linearize`, Offsets, and Snapping
+  - 3.4 Smudge Buckets, Pickup Gate, and HSV/HSL Color Dynamics
+- 4. Surface Sampling, Spectral Constants, and Deterministic RNG
+  - 4.1 `get_color` Adaptive Subsampling (`mypaint-tiled-surface.c`)
+  - 4.2 10-Band Spectral Upsampling & T-Matrix (`helpers.c`)
+  - 4.3 Knuth LFIB RNG & Irwin–Hall Gaussian (`rng-double.*`)
+- 5. Reference GPU Surface Kernels (SkSL & Vulkan GLSL)
+  - 5.1 Skia `SkRuntimeEffect` Dab Coverage (SkSL)
+  - 5.2 Vulkan Compute Tile Kernel & Premultiplied Blend Passes (GLSL)
+
 ## 1. MyPaint App Build, Startup, and Bridge Details
 
 High-level MVC ownership, stroke routing, and extension seams live in [architecture.md](architecture.md). Keep these implementation-specific constraints when modifying the Python/GTK host or C++ bridge:

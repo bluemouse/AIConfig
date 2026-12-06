@@ -2,6 +2,17 @@
 
 These examples are intentionally compact. Before using them as compile-ready code, verify generated schema signatures against the target OpenUSD branch.
 
+## Contents
+
+- 1. Minimal scene index shape
+- 2. Retained scene index for runtime updates
+- 3. Mesh datasource pattern
+- 4. Overlaying a derived displayColor in a filter
+- 5. Dirty locator helper for editor operations
+- 6. Shared retained datasource pattern
+- 7. Dependency forwarding wrapper
+- 8. Output format for code answers
+
 ## 1. Minimal scene index shape
 
 ```cpp

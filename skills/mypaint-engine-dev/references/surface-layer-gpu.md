@@ -2,6 +2,21 @@
 
 Load this reference for pixel math, tiled surfaces, compositing, layer integration, dirty regions, symmetry, graphics API integration, Skia, Vulkan, or rendering backend design.
 
+## Contents
+
+- 1. Layer and surface boundary
+- 2. Tile storage
+- 3. Dab footprint and operation queue
+- 4. Dab rasterization
+- 5. Composite passes
+- 6. Canvas color pickup
+- 7. Symmetry and mirroring
+- 8. Display and UI workflow
+- 9. GPU backend strategy
+  - Vulkan design
+  - Skia/Skiko design
+- 10. GPU implementation order
+
 ## 1. Layer and surface boundary
 
 MyPaint layers own document semantics. libmypaint surfaces own pixel execution. A painting layer wraps each incremental brush update in an atomic surface block:

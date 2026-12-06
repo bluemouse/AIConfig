@@ -1,0 +1,116 @@
+[
+  {
+    "query": "fix the findings from my code review",
+    "should_trigger": true,
+    "split": "train",
+    "rationale": "direct: apply targeted fixes to reported findings"
+  },
+  {
+    "query": "address the review comments on PR 128 — the reviewer flagged a missing null check and an unhandled promise rejection",
+    "should_trigger": true,
+    "split": "train",
+    "rationale": "direct: resolve concrete review comments"
+  },
+  {
+    "query": "apply the fixes from the code review report and verify them, then prep the fix report for re-review",
+    "should_trigger": true,
+    "split": "train",
+    "rationale": "direct: fix, verify, emit fix report"
+  },
+  {
+    "query": "cr-003 says the retry loop doesn't cap attempts — resolve that finding",
+    "should_trigger": true,
+    "split": "train",
+    "rationale": "direct: resolve a specific finding id"
+  },
+  {
+    "query": "the review found the migration drops an index on rollback — fix it and update the fix report",
+    "should_trigger": true,
+    "split": "train",
+    "rationale": "direct: fix a reported finding and refresh the report"
+  },
+  {
+    "query": "the reviewer left comments on my PR, handle them",
+    "should_trigger": true,
+    "split": "train",
+    "rationale": "casual: no skill named, resolving review comments clearly needed"
+  },
+  {
+    "query": "resolve the review findings on my working tree and tell me what's ready for re-review",
+    "should_trigger": true,
+    "split": "train",
+    "rationale": "direct: resolve findings and report re-review readiness"
+  },
+  {
+    "query": "finding F-2 in 40-code-review.md: the API returns 500 on an empty payload — fix it and verify the fix",
+    "should_trigger": true,
+    "split": "validation",
+    "rationale": "direct: artifact-anchored finding resolution with verification"
+  },
+  {
+    "query": "these review findings trace back to a wrong assumption in the research phase, not my diff — route them upstream",
+    "should_trigger": true,
+    "split": "validation",
+    "rationale": "direct: backward handoff packet for root-cause findings"
+  },
+  {
+    "query": "fix the two blocker findings from the review and mark the deferred ones with rationale",
+    "should_trigger": true,
+    "split": "validation",
+    "rationale": "direct: targeted fixes plus explicit dispositions"
+  },
+  {
+    "query": "review my staged diff for regressions before I merge",
+    "should_trigger": false,
+    "split": "train",
+    "rationale": "near-miss: running the review itself — code-reviewer"
+  },
+  {
+    "query": "re-run the code review on the amended diff and check my fixes",
+    "should_trigger": false,
+    "split": "train",
+    "rationale": "near-miss: re-review mode belongs to code-reviewer, not the fixer"
+  },
+  {
+    "query": "commit the review fixes I already made",
+    "should_trigger": false,
+    "split": "train",
+    "rationale": "near-miss: commit drafting after fixes — commit-message-writer"
+  },
+  {
+    "query": "investigate why this segfault happens and fix it with a regression test",
+    "should_trigger": false,
+    "split": "train",
+    "rationale": "near-miss: root-cause defect debugging, no review findings involved — debugging-guide"
+  },
+  {
+    "query": "execute the remaining tasks in my implementation plan",
+    "should_trigger": false,
+    "split": "train",
+    "rationale": "near-miss: plan execution — plan-executor"
+  },
+  {
+    "query": "summarize the review comments on my PR for standup",
+    "should_trigger": false,
+    "split": "train",
+    "rationale": "near-miss: one-step summary, no fixes to apply"
+  },
+  {
+    "query": "write tests for the new retry logic the reviewer asked about",
+    "should_trigger": false,
+    "split": "validation",
+    "rationale": "near-miss: test authoring prompted by a review mention, not finding resolution"
+  },
+  {
+    "query": "fix the flaky integration test in CI",
+    "should_trigger": false,
+    "split": "validation",
+    "rationale": "near-miss: shares 'fix' vocabulary but is flaky-test triage — debugging-guide"
+  },
+  {
+    "query": "audit whether the implementation actually covers the acceptance criteria",
+    "should_trigger": false,
+    "split": "validation",
+    "rationale": "near-miss: post-change audit — implementation-auditor"
+  }
+]

@@ -1,5 +1,17 @@
 # Implementation playbooks
 
+## Contents
+
+- Playbook A: Modify the default pixel brush engine
+- Playbook B: Add a new Krita paintop plugin
+- Playbook C: Design a new stroke rendering engine for a painting application
+  - Core modules
+  - Recommended data flow
+  - Essential contracts
+- Playbook D: Design GPU acceleration without breaking Krita-like semantics
+- Playbook E: Debug a brush bug
+- Playbook F: Review a proposed patch/design
+
 ## Playbook A: Modify the default pixel brush engine
 
 Use this when the requested feature is option-driven dab stamping: size, opacity, flow, rotation, scatter, spacing, softness, texture, sharpness, color source, or async update policy.

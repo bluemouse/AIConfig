@@ -2,6 +2,17 @@
 
 Load this reference for `.myb` presets, setting mappings, input processing, stroke-to-dab planning, deterministic replay, color dynamics, smudge, pigment, or implementing a compatible brush core.
 
+## Contents
+
+- 1. Engine boundary
+- 2. Preset data model
+- 3. Mapping curves
+- 4. Input processing
+- 5. Dab scheduling
+- 6. Per-dab assembly
+- 7. Smudge and pigment
+- 8. Determinism contract
+
 ## 1. Engine boundary
 
 libmypaint is a dab engine, not a polyline renderer. The brush core receives timestamped input samples, updates internal state, emits zero or more dabs, and calls surface callbacks. It should not know whether the surface is CPU tiles, Skia, Vulkan, or another backend.

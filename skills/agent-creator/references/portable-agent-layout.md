@@ -2,6 +2,20 @@
 
 Use this guide when creating or reviewing agents that should work across GitHub Copilot and Claude Code.
 
+## Contents
+
+- Two-phase workflow
+- Dual-target install
+- Tool notes
+- Directory structure
+- Agent template
+- Tool-specific paths
+- Worked example: bootstrap and install
+- Worked example: direct scaffold
+- Notes on portability
+- Read-only checker agents: per-host reality
+- Quality checklist
+
 ## Two-phase workflow
 
 Portable agents use **two phases**:

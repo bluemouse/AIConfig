@@ -1,0 +1,116 @@
+[
+  {
+    "query": "run the full dev workflow for adding OAuth device login — clarify, research, plan, implement, review, and commit",
+    "should_trigger": true,
+    "split": "train",
+    "rationale": "direct: full 6-phase pipeline request"
+  },
+  {
+    "query": "I want to build a rate limiter for our API end to end, from figuring out the approach to landing the commit",
+    "should_trigger": true,
+    "split": "train",
+    "rationale": "casual: no skill named, full pipeline clearly needed"
+  },
+  {
+    "query": "resume the interrupted workflow run for the export feature — it stopped after the plan phase",
+    "should_trigger": true,
+    "split": "train",
+    "rationale": "direct: resume an interrupted run"
+  },
+  {
+    "query": "the code review found a root-cause-phase issue in the research phase — continue the workflow with the backward edge",
+    "should_trigger": true,
+    "split": "train",
+    "rationale": "direct: continue after a backward edge"
+  },
+  {
+    "query": "the plan reviewer escalated the migration plan — pick the workflow back up from there",
+    "should_trigger": true,
+    "split": "train",
+    "rationale": "direct: continue after an escalation"
+  },
+  {
+    "query": "take this feature request through the whole pipeline: clarify requirements, research options, plan it, implement, review, and commit",
+    "should_trigger": true,
+    "split": "train",
+    "rationale": "direct: explicit multi-phase orchestration"
+  },
+  {
+    "query": "orchestrate the dev workflow for the multi-tenant refactor with doer/checker loops and stage gates",
+    "should_trigger": true,
+    "split": "train",
+    "rationale": "direct: orchestration vocabulary, full pipeline"
+  },
+  {
+    "query": "we got blocked at the research gate yesterday — restart the workflow for the billing change and carry the agreed decisions forward",
+    "should_trigger": true,
+    "split": "validation",
+    "rationale": "direct: resume a blocked run with carried state"
+  },
+  {
+    "query": "run the workflow in dispatch mode with subagents for the search-index feature",
+    "should_trigger": true,
+    "split": "validation",
+    "rationale": "direct: mode-specific full-pipeline request"
+  },
+  {
+    "query": "I need the complete workflow for this feature — don't just plan it, take it all the way through review and commit",
+    "should_trigger": true,
+    "split": "validation",
+    "rationale": "direct: explicit full-pipeline emphasis over single phases"
+  },
+  {
+    "query": "turn this approved research report into an implementation plan",
+    "should_trigger": false,
+    "split": "train",
+    "rationale": "near-miss: single phase (plan) — plan-guide"
+  },
+  {
+    "query": "review my staged diff for regressions before I push",
+    "should_trigger": false,
+    "split": "train",
+    "rationale": "near-miss: standalone diff review — code-reviewer"
+  },
+  {
+    "query": "research whether we should adopt the new storage engine",
+    "should_trigger": false,
+    "split": "train",
+    "rationale": "near-miss: single phase (research) — research-guide"
+  },
+  {
+    "query": "implement task 3 from the plan and run its tests",
+    "should_trigger": false,
+    "split": "train",
+    "rationale": "near-miss: single phase (implement) — plan-executor"
+  },
+  {
+    "query": "resolve the merge conflicts from rebasing onto main",
+    "should_trigger": false,
+    "split": "train",
+    "rationale": "near-miss: standalone git mechanics — git-merge-guide"
+  },
+  {
+    "query": "draft the commit message for my staged changes",
+    "should_trigger": false,
+    "split": "train",
+    "rationale": "near-miss: single phase (commit) — commit-message-writer"
+  },
+  {
+    "query": "audit the implementation against the plan's acceptance criteria before we claim done",
+    "should_trigger": false,
+    "split": "validation",
+    "rationale": "near-miss: single phase (audit) — implementation-auditor"
+  },
+  {
+    "query": "clarify what the user actually needs from this vague feature request",
+    "should_trigger": false,
+    "split": "validation",
+    "rationale": "near-miss: single phase (clarify) — prompt-clarifier"
+  },
+  {
+    "query": "review the plan before we execute it",
+    "should_trigger": false,
+    "split": "validation",
+    "rationale": "near-miss: single phase (plan audit) — plan-reviewer"
+  }
+]

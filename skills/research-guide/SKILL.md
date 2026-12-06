@@ -49,6 +49,27 @@ Do not continue past the gate until the user answers. New information starts the
 
 For deeper probing, use the questioning patterns in [references/questioning-playbook.md](references/questioning-playbook.md).
 
+## Examples
+
+Input — "Should we add offline mode to our mobile app? Research it."
+
+Output — one iteration of the loop (frame → probe → synthesis → gate):
+
+```markdown
+Frame: thesis — offline mode reduces churn for field users; key unknown —
+which workflows must work offline; decision needed — sync architecture.
+Posture: moderate. Depth: standard.
+Probe: [findings on user workflows, sync options, conflict risks]
+Synthesis: strongest finding — 3 of 5 core workflows are read-heavy;
+surviving assumption — a local cache suffices for reads; open question —
+the write-conflict policy.
+
+Agreement gate: choose one:
+1. iterate: continue research on the write-conflict policy
+2. adjust: change scope, posture, or assumptions
+3. finalize: produce the research-report from the current agreement
+```
+
 ## Final research-report
 
 Produce the report from [references/research-report-template.md](references/research-report-template.md), adapting sections only when genuinely irrelevant.

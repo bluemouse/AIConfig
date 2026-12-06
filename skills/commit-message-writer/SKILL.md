@@ -67,6 +67,25 @@ No other blocks, intro paragraphs, or closing commentary. Before returning,
 run the mechanical lint: `python <SKILL_ROOT>/scripts/lint_message.py
 <message-file>` — fix every flagged pattern.
 
+## Examples
+
+Input — staged diff: `fetchConfig()` gains retry with exponential backoff,
+plus a timeout-recovery test.
+
+Output — the `## Verbose` envelope (subject + prose body, no attribution
+footer), followed by `Context used: note=none` and the commit offer:
+
+```text
+fix(config): retry transient fetch failures before failing startup
+
+fetchConfig() treated any network error as fatal, so a brief outage
+aborted startup even though the config service recovers within seconds.
+Retry with exponential backoff (3 attempts, 1s base) so transient
+failures self-heal, failing fast once retries are exhausted.
+
+Validated with the new timeout-recovery test in config_test.py.
+```
+
 ## Commit on confirmation
 
 Do not run `git commit`, `git add`, `git push`, amend, or force-push until the

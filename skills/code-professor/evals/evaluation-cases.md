@@ -2,6 +2,8 @@
 
 Use fresh agent sessions and real or representative repositories. Judge evidence quality, cleanup, usefulness, and restraint rather than document length.
 
+Run status: drafted, unrun — these expectations have never been executed on record.
+
 ## Evaluation 1: Broad onboarding
 
 Prompt:

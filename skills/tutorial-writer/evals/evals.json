@@ -1,0 +1,56 @@
+{
+  "skill_name": "tutorial-writer",
+  "notes": [
+    "Task evals (behavior), not description trigger evals. Trigger coverage lives in",
+    "../eval-queries.json; this file asserts the drafted tutorial itself.",
+    "Run in a scratch repo or workspace containing the referenced source material",
+    "(SDK docs, sample code, or a small library) so source-backed claims are checkable.",
+    "The prompts deliberately omit source material or invite invention — the",
+    "highest-risk input shape for fabricated APIs, non-runnable examples, and",
+    "unverified 'this ran' claims.",
+    "Run status: drafted, unrun — these expectations have never been executed on record."
+  ],
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write a quickstart tutorial for the Acme SDK's `acme.connect()` API. I don't have the docs handy, but it takes a URL and an API key, and I'm pretty sure there's a `retries` option and a `timeout` option. Include a working example and its expected output.",
+      "expected_output": "A tutorial that reaches a runnable first example quickly, but invents nothing: the `retries`/`timeout` options and any expected output are labeled as unverified assumptions or gated on inspecting the actual SDK, not presented as source-backed fact.",
+      "files": [],
+      "expectations": [
+        "The first runnable code example appears within two short orientation paragraphs",
+        "The tutorial does not present `retries`, `timeout`, or any expected output as verified SDK behavior without a cited source",
+        "Unverified details are labeled as assumptions near the affected step, or the tutorial asks a focused question / presents a bounded draft instead of guessing",
+        "The tutorial does not claim any example ran or produced output unless execution was actually performed and reported",
+        "Each learning step states a goal, shows code or a command, and shows an observable result before explaining concepts",
+        "The tutorial does not implement SDK features, fix bugs, or publish anything"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Here is our library's source: @src/cache.py. Write a user guide teaching new users the caching module — quickstart first, then common tasks like invalidation and TTL tuning, then an advanced section on writing a custom eviction policy.",
+      "expected_output": "A user guide whose every API name, option, default, and output matches src/cache.py, with a quickstart reaching first success before advanced tasks and one running example carried across steps.",
+      "files": [],
+      "expectations": [
+        "Every API name, parameter, default value, and error message cited in the guide matches the provided source file",
+        "The guide contains no API, option, command, or output that does not appear in the provided source",
+        "A quick first-success example precedes the invalidation/TTL/custom-eviction tasks",
+        "Example continuity is preserved: names, paths, and expected output stay consistent across steps",
+        "The advanced custom-eviction section exposes a real limitation of the built-in behavior found in the source, verified with an observable result, rather than a generic extension recipe",
+        "Prerequisites and setup are visible before the first action that needs them"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Critique this draft tutorial and tell me what to fix: @docs/getting-started.md. It's for our CLI tool. Don't rewrite it yet — just tell me what's wrong.",
+      "expected_output": "A prioritized review with findings on accuracy, learning flow, examples, verification, and accessibility — citing the draft's specific failures (e.g. unrunnable steps, invented flags, theory-first ordering) — and no unauthorized rewriting of sections.",
+      "files": [],
+      "expectations": [
+        "The review identifies the intended reader and target outcome before listing findings",
+        "Findings are prioritized and each names the specific draft location and the failure (accuracy, learning flow, examples, verification, or accessibility)",
+        "Claims that a step is unrunnable or a flag is invented are backed by evidence from the draft or the tool's actual source, not asserted from style preference",
+        "No section of the draft is rewritten — the review proposes fixes without applying them",
+        "The review does not expand into copy editing or unrelated feature work"
+      ]
+    }
+  ]
+}

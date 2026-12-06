@@ -1,0 +1,116 @@
+[
+  {
+    "query": "create a skill that drafts release notes from our changelog entries",
+    "should_trigger": true,
+    "split": "train",
+    "rationale": "direct: author a skill from scratch"
+  },
+  {
+    "query": "I want to package our team's PDF extraction workflow as a skill other agents can load",
+    "should_trigger": true,
+    "split": "train",
+    "rationale": "casual: no skill named, skill authoring clearly needed"
+  },
+  {
+    "query": "edit my existing data-validation skill to add a section on error handling",
+    "should_trigger": true,
+    "split": "train",
+    "rationale": "direct: edit an existing skill"
+  },
+  {
+    "query": "my skill isn't triggering when users ask about invoice parsing — help me tune its description",
+    "should_trigger": true,
+    "split": "train",
+    "rationale": "direct: description tuning for triggering accuracy"
+  },
+  {
+    "query": "run trigger evals on my skill's description and improve its discovery",
+    "should_trigger": true,
+    "split": "train",
+    "rationale": "direct: eval and iterate on a skill"
+  },
+  {
+    "query": "validate my bootstrapped skill under skills/pdf-extract before installing it",
+    "should_trigger": true,
+    "split": "train",
+    "rationale": "direct: validate a bootstrap skill package"
+  },
+  {
+    "query": "benchmark my skill against these test prompts and tell me where it fails",
+    "should_trigger": true,
+    "split": "train",
+    "rationale": "direct: evaluate an existing skill quantitatively"
+  },
+  {
+    "query": "install my skill from skills/ into .agents/skills and set up the Claude bridge",
+    "should_trigger": true,
+    "split": "train",
+    "rationale": "direct: install a bootstrap skill"
+  },
+  {
+    "query": "improve the skill I drafted last week — it keeps inventing API options that don't exist",
+    "should_trigger": true,
+    "split": "validation",
+    "rationale": "direct: iterate on an existing skill from observed failures"
+  },
+  {
+    "query": "explain how the single-root skill layout works and where the installed copy goes",
+    "should_trigger": true,
+    "split": "validation",
+    "rationale": "direct: explain portable skill layout"
+  },
+  {
+    "query": "create a custom agent that reviews our database migrations",
+    "should_trigger": false,
+    "split": "train",
+    "rationale": "near-miss: authoring an agent, not a skill — agent-creator"
+  },
+  {
+    "query": "add a /release slash command that drafts release notes from the changelog",
+    "should_trigger": false,
+    "split": "train",
+    "rationale": "near-miss: slash command authoring — command-creator"
+  },
+  {
+    "query": "write a tutorial that teaches our SDK's retry API with runnable examples",
+    "should_trigger": false,
+    "split": "train",
+    "rationale": "near-miss: tutorial authoring — tutorial-writer"
+  },
+  {
+    "query": "review my staged changes for correctness issues",
+    "should_trigger": false,
+    "split": "train",
+    "rationale": "near-miss: diff review — code-reviewer"
+  },
+  {
+    "query": "how do I load the pdf skill in my current session?",
+    "should_trigger": false,
+    "split": "train",
+    "rationale": "near-miss: using an existing skill, one-step answer, not authoring one"
+  },
+  {
+    "query": "turn our team's coding conventions into a CLAUDE.md project instruction file",
+    "should_trigger": false,
+    "split": "validation",
+    "rationale": "near-miss: shares 'conventions' vocabulary but is a config file, not a portable skill package"
+  },
+  {
+    "query": "fix the broken script inside my skill's scripts/ directory",
+    "should_trigger": false,
+    "split": "validation",
+    "rationale": "near-miss: shares 'skill' vocabulary but is defect debugging — debugging-guide"
+  },
+  {
+    "query": "write a system prompt that makes the model follow our style guide",
+    "should_trigger": false,
+    "split": "validation",
+    "rationale": "near-miss: prompt authoring, not a portable skill in the single-root layout"
+  },
+  {
+    "query": "teach me how the skills in this repo are organized",
+    "should_trigger": false,
+    "split": "validation",
+    "rationale": "near-miss: codebase learning — code-professor"
+  }
+]

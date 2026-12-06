@@ -2,6 +2,21 @@
 
 Use when giving compile commands, build-system advice, or C++ API/reflection guidance.
 
+## Contents
+
+- Command-Line Compilation
+  - Multi-target and preprocessor rules
+  - Precompiled modules
+- C++ Compiler API Model
+- Reflection
+  - Pre-compile layout (`ProgramLayout`)
+  - Post-compile metadata (`IMetaData`)
+- Threading Rules
+- Reflection-Driven Binding
+- Vulkan Backend Notes
+- Metal Backend Notes
+- Offline vs Runtime Compilation
+
 ## Command-Line Compilation
 
 Baseline Vulkan SPIR-V compile:

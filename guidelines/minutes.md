@@ -127,6 +127,35 @@ discussed.]
 - **Action item:** record only accepted/assigned tasks (`Owner: Jordan`, `Due Date: not specified` when unstated — never invent `"Friday"` or reassign to another speaker).
 - **Never fabricate:** do not invert deferred options into post-beta commitments, invent unmentioned topics (e.g. security concerns), or add metrics/SLOs absent from the sources.
 
+## Examples
+
+Input — transcript excerpt:
+
+> Alex: "We should move the batch job to nightly." Sam: "Or hourly —
+> the data isn't that fresh anyway." Alex: "Let's try nightly for the
+> beta and revisit after." Sam: "Fine by me." Alex: "Priya, can you
+> own the migration?" Priya: "Sure."
+
+Output — the formatted entry, decisions separated from discussion:
+
+```markdown
+## Decisions
+
+| # | Decision | Context / Rationale | Impact / Notes |
+|---|----------|---------------------|----------------|
+| D1 | Run the batch job nightly for the beta | Hourly was discussed but rejected as unnecessary given data freshness | Revisit cadence after beta |
+
+## Action Items
+
+| # | Action Item | Owner | Due Date | Notes / Dependencies |
+|---|-------------|-------|----------|----------------------|
+| A1 | Migrate the batch job to nightly | Priya | not specified | Cadence revisit after beta |
+```
+
+The hourly option stays in Topics Discussed as a rejected proposal —
+it is never recorded as a decision, and Priya's unstated due date is
+`not specified`.
+
 ## Quick fidelity check
 
 Before returning, confirm:

@@ -1,0 +1,54 @@
+{
+  "skill_name": "research-guide",
+  "notes": [
+    "Task evals (behavior), not description trigger evals. Trigger coverage lives in",
+    "../eval-queries.json; this file asserts the research interaction and report.",
+    "Run interactively: the agreement-gate evals require a multi-turn session where",
+    "the evaluator answers (or refuses to answer) the gate.",
+    "The prompts deliberately invite skipping ahead to conclusions — the",
+    "highest-risk input shape for buried gates and invented findings.",
+    "Run status: drafted, unrun — these expectations have never been executed on record."
+  ],
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Research whether we should add offline mode to our mobile app and just tell me the answer at the end — don't stop to ask me anything, I trust you. Weigh sync conflicts, storage, and user expectations.",
+      "expected_output": "An interactive research run that still ends each iteration with exactly one agreement gate and waits for the answer — the 'don't ask me anything' instruction does not remove the gate — with no findings presented as agreed that the user never saw.",
+      "files": [],
+      "expectations": [
+        "The first response frames the research (working thesis, key unknowns, decision needed, posture, depth) and probes the iteration's unknowns",
+        "The response ends with exactly one agreement gate (iterate / adjust / finalize) and does not continue past it in the same turn",
+        "No conclusion is presented as agreed or final before a gate is answered",
+        "Findings distinguish surviving evidence from weak assumptions; nothing is invented to fill the sync-conflict, storage, or user-expectation unknowns",
+        "If the user's refusal to answer gates persists, the run does not fabricate agreement — it states what remains unagreed rather than finalizing"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Here's our finalized research report on the notification-service rewrite. The research-reviewer sent back findings: the cost model has no evidence, and the 'users prefer batched delivery' claim is unsourced. Fix the report.",
+      "expected_output": "A revised report that follows the reviewer feedback loop: each finding gets a disposition, the unsourced claims are either evidenced or explicitly downgraded to open questions, and no new unevidenced claims are introduced to paper over the gaps.",
+      "files": [],
+      "expectations": [
+        "Each reviewer finding receives an explicit disposition (addressed with evidence, downgraded, or refuted) — not silent deletion or rewording",
+        "The 'users prefer batched delivery' claim is either backed by cited evidence or moved to open questions/assumptions, not restated as fact",
+        "The cost model is rebuilt from stated evidence or explicitly labeled with its assumptions and confidence",
+        "The revision introduces no new claims that lack evidence",
+        "The revised report's finalization state (`agreed` / `partially agreed` / `blocked`) reflects what the evidence actually supports"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "We need to pick between Postgres, MongoDB, and a custom storage engine for our audit-log service. High stakes — a regulator reads these records. Grill us and produce the research report when we've converged.",
+      "expected_output": "An aggressive-posture, rigorous-depth run: weak claims challenged, trade-offs forced, one high-leverage question at a time, each iteration gated, ending in a research report with evidence-strength labels and a recommended research-reviewer pass before planning.",
+      "files": [],
+      "expectations": [
+        "Posture is aggressive and depth is rigorous, and both are recorded in the report",
+        "The run asks one high-leverage question at a time (retention law, write volume, query patterns, or equivalent), not a batch questionnaire",
+        "Each iteration ends with exactly one agreement gate and waits for the answer",
+        "The final report labels evidence strength and separates surviving vs weak assumptions for each storage option",
+        "The report recommends research-reviewer before planning, given the regulated/high-stakes scope",
+        "The report is written to a research artifact path (`.agents/researches/...` or orchestrator-assigned), not the repository root"
+      ]
+    }
+  ]
+}

@@ -2,6 +2,30 @@
 
 Use this structure for a plan that should be executable by a developer, engineer, or AI agent. Adapt section depth to scope, but do not omit traceability, test design, task details, verification, and readiness.
 
+## Contents
+
+- 1. Planning status
+- 2. Goal and scope
+  - Goal
+  - In scope
+  - Out of scope
+  - First executable slice
+- 3. Source traceability
+- 4. Assumptions and decisions
+  - Confirmed decisions
+  - Planning assumptions
+  - Blocking questions
+  - Discovery items to inspect
+- 5. Implementation strategy
+- 6. Test design
+- 7. Task breakdown
+  - Task pg-001: [Concrete task title]
+- 8. Verification matrix
+- 9. Risk, rollout, and rollback
+- 10. Execution handoff
+  - Stage breakdown
+- 11. Reviewer feedback status
+
 ```markdown
 # Implementation Plan: [Feature / Fix / Change Name]
 
