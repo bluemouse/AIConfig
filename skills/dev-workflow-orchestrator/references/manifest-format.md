@@ -14,6 +14,7 @@ The run manifest is the orchestrator's state file. It tracks the entire run so t
 - Current phase: <clarify | research | plan | implement | code-review | commit | done>
 - Run status: <in-progress | completed | blocked | abandoned>
 - Run mode: <linear | staged> (default: linear; set to `staged` when plan §10 declares `Execution mode: staged`)
+- Autonomy: <interactive | full-auto> (default: interactive; `full-auto` auto-advances phases, stages, and gates per the orchestrator's autonomy routing — set by `/run-dev-workflow` and the single-phase commands unless the user opts out)
 - Git baseline at phase start: <HEAD sha or 'no-git'>
 
 ## Input

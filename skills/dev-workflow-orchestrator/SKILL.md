@@ -56,7 +56,7 @@ Iterate over stages in plan §10 `Stage breakdown` using stage-indexed artifacts
 | 6. Route review | `ready to commit`/`ready with notes` → step 7. `needs revision`+`local` → in-stage review loop (cap 3, round-1 reviewer-first) via `code-review-resolver`. `needs revision`+earlier phase → backward edge |
 | 7. Per-stage commit | `commit-message-writer` + `git-guide` commit (per-stage only, no push); record hash in manifest `## Stage status` |
 | 8. Stage-exit review | Between stages only (skip after final stage): `plan-reviewer` in stage-exit mode over `30/31/40-stageN-*.md`, §4 assumptions, and §10 remaining stages → `32-stageN-exit-review.md` |
-| 9. Route exit verdict | `plan-current` → `plan-guide` lightly refines next stage's tasks; advance. `plan-stale` → full re-plan of remaining stages + `plan-reviewer` re-audit + user plan-gate confirmation, then resume |
+| 9. Route exit verdict | `plan-current` → `plan-guide` lightly refines next stage's tasks; advance. `plan-stale` → full re-plan of remaining stages + `plan-reviewer` re-audit + user plan-gate confirmation (interactive mode; in `full-auto`, skip the confirmation — record the re-plan in the manifest and resume), then resume |
 
 In-stage backward edges (current-stage root-cause repair) and between-stage exit reviews (forward-looking plan validity) are independent — neither triggers the other.
 
@@ -84,6 +84,29 @@ In-stage backward edges (current-stage root-cause repair) and between-stage exit
 - **Escalation:** at loop cap (`NOT READY`), route to an earlier phase if `root-cause-phase` is strictly earlier and its count < 2 (treat same/later-phase mis-tags as `local`); otherwise (or when backward-edge count reaches 2) stop, report outcome + blocker chain, and ask the user whether to retry, rescope, or abort via a structured question (never buried in prose).
 - **Validation handling:** after `validate_phase.py`, stop and fix errors by default (record any justified override in the manifest `## Validation log`); continue on warnings after logging them.
 - **Ending a run:** after Phase 5 (Commit), write `50-commit.md`, set manifest `Run status: completed` and `Current phase: done`, refresh the manifest pin, and summarize artifacts, commit hash, accepted risks, and backward edges.
+
+### Autonomy routing (interactive vs full-auto)
+
+The manifest's `Autonomy` field (default `interactive`; see [references/manifest-format.md](references/manifest-format.md)) governs gate behavior. `/run-dev-workflow` and the single-phase commands (`/research`, `/plan`, `/implement`, `/review`) set `full-auto` unless the user opts out with a leading `interactive` argument; manual orchestrator use defaults to `interactive`.
+
+**In `full-auto`, auto-advance without pausing for confirmation:**
+
+- **Phase boundaries:** on an accepted verdict, run `validate_phase.py`, update the manifest + pin, and start the next phase in the same turn.
+- **Loop rounds:** on `needs revision` + `local`, loop to the doer immediately (within the round cap).
+- **Backward edges:** write the packet, validate it, re-run the target phase's repair loop, and re-run affected downstream phases (within the backward-edge cap).
+- **The plan gate:** resolve it yourself per the checker verdict — `validated`/`conditionally validated` → proceed to Implement (record conditionally accepted risks in the manifest `## Validation log` and the final summary); never present the doer's "choose one" gate to the user.
+- **Stage-exit `plan-stale`:** re-plan the remaining stages + re-audit and resume without user confirmation (record the re-plan in the manifest).
+- **Validation errors:** stop-and-fix is already automatic — keep fixing until pass or a justified, logged override.
+- **Existing run dir at start:** resume when the manifest is `in-progress` and the invoked requirement matches its feature brief; otherwise create a fresh slug and report the choice.
+
+**Still ask the user in `full-auto` (the only stops):**
+
+- **Requirement decisions:** Clarify-phase questions (prompt-clarifier's `ASK` state).
+- **Design decisions:** viable approaches that differ materially in cost, risk, or compatibility (plan-guide §5).
+- **Escalations:** `blocked` verdicts, loop-cap (`NOT READY`) and backward-edge-cap exhaustion — retry/rescope/abort.
+- **Delivery authorization:** push, deploy, migration, or PR delivery — `full-auto` never grants these; the run ends with commits and the final summary offers delivery.
+
+Batch related decision questions into one structured ask to minimize round trips. Never bury a decision in prose, and never proceed past a stop condition above by guessing on irreversible or safety-critical work.
 
 ## Dispatch model and state tracking
 

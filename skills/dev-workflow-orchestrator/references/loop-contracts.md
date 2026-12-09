@@ -90,7 +90,7 @@ Runs between implementation stages in a staged dev-workflow run. This is a forwa
 | Exit (revise) | verdict `plan-stale` → full re-plan by plan-guide with plan-reviewer re-audit |
 | Feedback format | `32-stageN-exit-review.md` with `## Verdict` heading |
 | Terminal labels | `plan-current`, `plan-stale` |
-| Escalation | `plan-stale` → plan-guide re-derives remaining stages; user re-confirms at plan gate |
+| Escalation | `plan-stale` → plan-guide re-derives remaining stages; user re-confirms at plan gate (interactive mode; in `full-auto`, re-plan, re-audit, record, and resume without pausing) |
 | Root cause field | n/a (forward-looking, not root-cause repair) |
 | Artifact | `32-stageN-exit-review.md` (see `stage-exit-review-contract.md` in plan-reviewer references) |
 
@@ -131,6 +131,8 @@ When a loop hits its round cap without converging:
    - Ask whether to retry, change scope, or abort.
 
 For the Clarify loop (Loop 0), there is no round cap and no root-cause-phase field. If the clarifier reaches `blocked`, stop immediately and ask the user — do not attempt a backward edge.
+
+Autonomy does not bypass escalation: the escalation stops above (blocked, cap exhaustion) are user-decision points in every autonomy mode. `full-auto` (see the orchestrator's Autonomy routing) removes only the between-phase, between-stage, and plan-gate confirmation pauses.
 
 ## Backward edge cap
 

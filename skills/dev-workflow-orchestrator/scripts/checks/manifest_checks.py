@@ -23,6 +23,7 @@ REQUIRED_MANIFEST_SECTIONS = [
 VALID_PHASES = {"clarify", "research", "plan", "implement", "code-review", "commit", "done"}
 VALID_RUN_STATUSES = {"in-progress", "completed", "blocked", "abandoned"}
 VALID_RUN_MODES = {"linear", "staged"}
+VALID_AUTONOMY_MODES = {"interactive", "full-auto"}
 VALID_PHASE_STATUSES = {
     "not-started", "in-progress", "loop-active", "accepted",
     "backward-edge-received", "completed",
@@ -125,6 +126,26 @@ def check_run_mode_valid(run_dir: Path) -> list[Finding]:
             severity="error",
             check="manifest_state",
             message=f"Invalid run mode: {match.group(1)}. Expected one of: {', '.join(sorted(VALID_RUN_MODES))}",
+        ))
+    return findings
+
+
+def check_autonomy_valid(run_dir: Path) -> list[Finding]:
+    """Check that the Autonomy field, if present, is valid.
+
+    Autonomy is optional — if absent, it defaults to interactive. If present,
+    it must be one of VALID_AUTONOMY_MODES (interactive or full-auto).
+    """
+    findings: list[Finding] = []
+    text = _read_manifest(run_dir)
+    if text is None:
+        return []
+    match = re.search(r"Autonomy:\s*(\S+)", text)
+    if match and match.group(1).lower() not in VALID_AUTONOMY_MODES:
+        findings.append(Finding(
+            severity="error",
+            check="manifest_state",
+            message=f"Invalid autonomy: {match.group(1)}. Expected one of: {', '.join(sorted(VALID_AUTONOMY_MODES))}",
         ))
     return findings
 
@@ -251,5 +272,6 @@ def run_all(run_dir: Path, phase: str) -> list[Finding]:
     findings.extend(check_current_phase_valid(run_dir))
     findings.extend(check_run_status_valid(run_dir))
     findings.extend(check_run_mode_valid(run_dir))
+    findings.extend(check_autonomy_valid(run_dir))
     findings.extend(check_backward_edge_counts(run_dir))
     return findings

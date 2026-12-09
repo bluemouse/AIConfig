@@ -72,7 +72,8 @@ class DryRunTest:
         return False
 
     def make_manifest(self, run_dir: Path, phase: str = "research",
-                      status: str = "in-progress", backward_edges: dict[str, int] | None = None) -> None:
+                      status: str = "in-progress", backward_edges: dict[str, int] | None = None,
+                      autonomy: str | None = None) -> None:
         """Write a valid manifest."""
         backward_edges = backward_edges or {}
         be_clarify = backward_edges.get("clarify", 0)
@@ -80,6 +81,7 @@ class DryRunTest:
         be_plan = backward_edges.get("plan", 0)
         be_implement = backward_edges.get("implement", 0)
         be_review = backward_edges.get("code-review", 0)
+        autonomy_line = f"- Autonomy: {autonomy}\n" if autonomy else ""
 
         write_file(run_dir / "00-run-manifest.md", f"""# Run Manifest
 
@@ -89,6 +91,7 @@ class DryRunTest:
 - Last updated: 2026-08-22T10:00:00Z
 - Current phase: {phase}
 - Run status: {status}
+{autonomy_line}
 
 ## Input
 - Requirement: Test feature for dry-run
@@ -384,6 +387,28 @@ Status: ready for review
         self.assert_exit_code(code, 1, "exit code 1")
         self.assert_contains(output, "root-cause-phase", "output mentions root-cause-phase")
 
+    def test_validate_phase_autonomy_full_auto_pass(self) -> None:
+        """Validate should pass with a valid full-auto autonomy field."""
+        print("\n[Test] Validate phase (research) pass — Autonomy: full-auto")
+        run_dir = self.temp_dir / "validate_autonomy_full_auto"
+        self.make_manifest(run_dir, autonomy="full-auto")
+        self.make_feature_brief(run_dir)
+        self.make_research_artifacts(run_dir, verdict="ready", include_root_cause=True)
+        code, output = run_validator("validate_phase.py", ["--phase", "research", "--run-dir", str(run_dir)])
+        self.assert_exit_code(code, 0, "exit code 0")
+        self.assert_contains(output, "PASSED", "output contains PASSED")
+
+    def test_validate_phase_autonomy_invalid(self) -> None:
+        """Validate should fail when the autonomy field is not in the allowed set."""
+        print("\n[Test] Validate phase (research) fail — invalid autonomy")
+        run_dir = self.temp_dir / "validate_autonomy_invalid"
+        self.make_manifest(run_dir, autonomy="auto-pilot")
+        self.make_feature_brief(run_dir)
+        self.make_research_artifacts(run_dir, verdict="ready", include_root_cause=True)
+        code, output = run_validator("validate_phase.py", ["--phase", "research", "--run-dir", str(run_dir)])
+        self.assert_exit_code(code, 1, "exit code 1")
+        self.assert_contains(output, "Invalid autonomy", "output mentions invalid autonomy")
+
     def test_validate_backward_edge_pass(self) -> None:
         """Backward edge validation should pass with a valid packet."""
         print("\n[Test] Validate backward edge pass")
@@ -631,6 +656,8 @@ Status: ready for review
             self.test_validate_phase_research_missing_artifacts,
             self.test_validate_phase_invalid_verdict,
             self.test_validate_phase_missing_root_cause,
+            self.test_validate_phase_autonomy_full_auto_pass,
+            self.test_validate_phase_autonomy_invalid,
             self.test_validate_backward_edge_pass,
             self.test_validate_backward_edge_target_later,
             self.test_validate_backward_edge_missing_fields,

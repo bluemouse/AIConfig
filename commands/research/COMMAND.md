@@ -16,7 +16,7 @@ Run **only the Research phase** (Loop 1) of the dev-workflow harness to acceptan
    - **Auto-detect**: if no `<slug>` and one run dir exists under `.agents/workflow/`, use it; if zero or multiple exist (when not bootstrapping), ask for `<slug>`.
    - **Bootstrap**: if no `<slug>` and no run dir exists, derive a kebab-case slug from `$ARGUMENTS`, create `.agents/workflow/<slug>/`, write `01-feature-brief.md`, and write `02-requirement-ledger.md` (`# Requirement Ledger`, `## Outcome`, `## Scope`, `## Acceptance criteria`, `## Assumptions`). Skip Clarify.
 
-3. **Manifest**: read `00-run-manifest.md`, or on bootstrap write it per `.agents/skills/dev-workflow-orchestrator/references/manifest-format.md` with `# Run Manifest`, `## Run metadata` (`Run status: in-progress`, `Current phase: research`), `## Phase status` (Research `in-progress`, others `not-started`), `## Artifact registry` (`01-feature-brief.md`, `02-requirement-ledger.md`), and `## Dispatch log` recording `Dispatch mode: native` or `delegated` per `references/dispatch-modes.md` (default to delegated and say so when uninspectable) plus `Evaluated at: bootstrap`. Never use `skipped` or `fragment`.
+3. **Manifest**: read `00-run-manifest.md`, or on bootstrap write it per `.agents/skills/dev-workflow-orchestrator/references/manifest-format.md` with `# Run Manifest`, `## Run metadata` (`Run status: in-progress`, `Current phase: research`, and `Autonomy: full-auto` — or `Autonomy: interactive` when the user passes a leading `interactive` argument (consume and remove that token before deriving the slug or requirement from `$ARGUMENTS`); when resuming, respect the manifest's recorded Autonomy), `## Phase status` (Research `in-progress`, others `not-started`), `## Artifact registry` (`01-feature-brief.md`, `02-requirement-ledger.md`), and `## Dispatch log` recording `Dispatch mode: native` or `delegated` per `references/dispatch-modes.md` (default to delegated and say so when uninspectable) plus `Evaluated at: bootstrap`. Never use `skipped` or `fragment`.
 
 4. **Run the Phase 1 loop**:
 
@@ -34,5 +34,6 @@ Run **only the Research phase** (Loop 1) of the dev-workflow harness to acceptan
 ## Output and guardrails
 
 - **Output**: phase/round, research-reviewer verdict, backward edge routed (if any), validation result, manifest phase status, and `10-research-report.md`.
+- **Autonomy**: under `Autonomy: full-auto`, iterate doer/checker rounds automatically without pausing for confirmation (per the orchestrator's Autonomy routing); the only user questions are requirement/design decisions and escalations (`blocked`, round-cap or backward-edge-cap exhaustion). A backward edge to Clarify is reported as a handoff, not auto-run — this command's scope is Research only.
 - **On failure**: defer pre/post-flight, validation-error, round-cap (5), and backward-edge-cap (2) handling to `dev-workflow-orchestrator`.
 - **Do not**: write outside `10-*.md` / `11-*.md`, edit source/tests/configs, commit/push/deploy, skip pre/post-flight or validation rules, or run phases other than Research.
